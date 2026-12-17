@@ -110,7 +110,9 @@ def youtube():
 
 def facebook():
     print("\n== Facebook ==")
-    put("FB_PAGE_ID", ask("Facebook Page ID", hidden=False))
+    pid = ask("Facebook Page ID (Enter = 61597402033259 from config.yaml)", hidden=False)
+    if pid:
+        put("FB_PAGE_ID", pid)
     put("FB_SYSTEM_USER_TOKEN", ask("System User token, expiry Never (hidden)"))
 
 

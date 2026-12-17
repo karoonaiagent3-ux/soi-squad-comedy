@@ -46,8 +46,13 @@ def check_system_token() -> str:
     return f"valid, never expires, type={d.get('type')}"
 
 
+def page_id() -> str:
+    """The Page ID is public, so config.yaml holds it; the FB_PAGE_ID secret overrides."""
+    return env("FB_PAGE_ID") or str(CONFIG["facebook"].get("page_id", "")).strip()
+
+
 def page_token() -> str:
-    pid = env("FB_PAGE_ID")
+    pid = page_id()
     js = _get(pid, fields="id,name,access_token", access_token=system_token())
     if js.get("id") != pid:
         raise RuntimeError(f"Page ID mismatch: got {js.get('id')}")
@@ -57,7 +62,7 @@ def page_token() -> str:
 
 
 def upload_reel(ptok: str, mp4: Path, caption: str, publish_at: dt.datetime) -> str:
-    pid = env("FB_PAGE_ID")
+    pid = page_id()
     ts = int(publish_at.timestamp())
     if ts < time.time() + 11 * 60:
         raise RuntimeError("Facebook needs the scheduled time > 10 minutes ahead")

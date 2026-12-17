@@ -66,6 +66,7 @@ youtube:
 facebook:
   graph_version: v27.0
   page_url: https://www.facebook.com/soisquadcomedy/
+  page_id: "61597402033259"   # public; the FB_PAGE_ID secret overrides it
   required_scopes: [pages_manage_posts, pages_read_engagement, pages_show_list, publish_video, read_insights]
 
 hashtags: ["#dadjokes", "#shorts", "#comedy", "#puns", "#soisquad"]

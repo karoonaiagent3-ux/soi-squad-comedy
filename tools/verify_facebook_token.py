@@ -24,7 +24,7 @@ def get(path, **params):
 
 def main():
     tok = os.environ.get("FB_SYSTEM_USER_TOKEN") or getpass.getpass("System User token (hidden): ").strip()
-    pid = os.environ.get("FB_PAGE_ID") or input("Facebook Page ID: ").strip()
+    pid = os.environ.get("FB_PAGE_ID") or input("Facebook Page ID [61597402033259]: ").strip() or "61597402033259"
     ok = True
     d = get("debug_token", input_token=tok, access_token=tok).get("data", {})
     print("valid:", d.get("is_valid"), "| type:", d.get("type"), "| app:", d.get("application"))
