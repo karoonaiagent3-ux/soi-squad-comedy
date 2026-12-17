@@ -30,6 +30,7 @@ def main():
             im = render_character(c, f, ch)
             sheet.paste(im, (20 + i * cw, y), im)
             d.text((24 + i * cw, y + ch - 12), f, fill="white")
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     sheet.save(a.out)
     print(a.out)
 
