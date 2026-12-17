@@ -73,6 +73,10 @@ and the 300+ joke local bank (`data/joke_bank.jsonl`) is the fallback.
 https://aistudio.google.com/apikey → **Create API key** → secret `GEMINI_API_KEY` (no expiry).
 
 ## 6. Add the secrets
+**Easiest:** in Cloud Shell run `python3 tools/setup_secrets.py` — it asks for each value (hidden), saves it straight to
+GitHub with the GitHub CLI, and runs the YouTube sign-in for you. Re-run one part any time, e.g. `python3 tools/setup_secrets.py facebook`.
+
+Manual alternative:
 Web: repo → Settings → Secrets and variables → Actions → **New repository secret**, one per name in the loop below.
 Or in Cloud Shell / Codespaces with the GitHub CLI (`gh auth login` first; you're prompted for each value, nothing is echoed):
 ```bash
