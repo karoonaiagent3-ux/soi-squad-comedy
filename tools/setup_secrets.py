@@ -85,10 +85,15 @@ def youtube():
     print("\nOpen this link, sign in with the account that manages @soisquadcomedy, pick that channel, Allow:\n")
     print(url)
     print("\nThe browser then shows an error page at http://localhost:8765/... (expected).")
-    back = input("Paste that page's FULL address here: ").strip()
-    q = urllib.parse.parse_qs(urllib.parse.urlparse(back).query)
-    if q.get("state", [""])[0] != state:
-        sys.exit("State mismatch: paste the address from THIS run.")
+    for _ in range(5):
+        back = input("Paste that page's FULL address (starts with http://localhost:8765/?state=...): ").strip()
+        q = urllib.parse.parse_qs(urllib.parse.urlparse(back).query)
+        if q.get("state", [""])[0] == state and q.get("code"):
+            break
+        print("  That is not the localhost address from this run. After you click Allow, copy the whole")
+        print("  address bar of the page that fails to load (http://localhost:8765/?state=...&code=...).")
+    else:
+        sys.exit("Stopped. Run `python3 tools/setup_secrets.py youtube` again.")
     data = urllib.parse.urlencode({"code": q["code"][0], "client_id": cid, "client_secret": csec,
                                    "redirect_uri": REDIRECT, "grant_type": "authorization_code",
                                    "code_verifier": verifier}).encode()
