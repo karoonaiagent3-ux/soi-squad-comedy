@@ -56,6 +56,11 @@ jokes:
   gemini_fallback_models: [gemini-2.5-flash-lite, gemini-2.0-flash]
 
 youtube:
+  # auto   = upload + schedule through the API (needs the YouTube API audit, or videos are locked private)
+  # manual = Facebook posts automatically; the owner gets an email with the files + title/description to
+  #          schedule in the YouTube Studio app (use this until the audit is approved)
+  # off    = Facebook only
+  mode: manual
   category_id: "23"              # Comedy
   default_language: en
   made_for_kids: false

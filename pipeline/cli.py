@@ -371,10 +371,13 @@ def cmd_publish(a):
     elif not (src / "clip1.mp4").exists():
         _download_artifact(st["artifact"], src)
     lines, errors = [], []
+    yt_mode = str(CONFIG["youtube"].get("mode", "auto")).lower()
+    yt_manual = []   # (slot, when, mp4, script) for the "upload these yourself" email
     try:
         if not dry_run():
-            ytok = youtube.access_token()
-            youtube.check_channel(ytok)
+            if yt_mode == "auto":
+                ytok = youtube.access_token()
+                youtube.check_channel(ytok)
             ptok = facebook.page_token()
         for n in clips:
             s = next(x for x in st["scripts"] if x["slot"] == n)
@@ -383,10 +386,13 @@ def cmd_publish(a):
             if when < now() + dt.timedelta(minutes=12) and not dry_run():
                 errors.append(f"clip {n}: slot {when:%H:%M} too close or past")
                 continue
+            if yt_mode == "manual":
+                yt_manual.append((n, when, mp4, s))
             if dry_run():
-                lines.append(f"Clip {n}: would schedule YouTube + Facebook at {when:%H:%M} ({mp4.stat().st_size/1e6:.1f} MB)")
+                lines.append(f"Clip {n}: would schedule Facebook{' + YouTube' if yt_mode == 'auto' else ''} "
+                             f"at {when:%H:%M} ({mp4.stat().st_size/1e6:.1f} MB)")
                 continue
-            if str(n) not in st["posts"]["youtube"]:
+            if yt_mode == "auto" and str(n) not in st["posts"]["youtube"]:
                 try:
                     vid = youtube.upload(ytok, mp4, s, when)
                     youtube.verify(ytok, vid, when)
@@ -403,7 +409,8 @@ def cmd_publish(a):
                 except Exception as e:  # noqa: BLE001
                     errors.append(f"Facebook clip {n}: {e}")
             yt, fb = st["posts"]["youtube"].get(str(n)), st["posts"]["facebook"].get(str(n))
-            lines.append(f"Clip {n} at {when:%H:%M}: YouTube {('https://youtu.be/' + yt) if yt else '❌'} · "
+            yt_txt = ("https://youtu.be/" + yt) if yt else ("❌" if yt_mode == "auto" else f"({yt_mode}: not uploaded by the bot)")
+            lines.append(f"Clip {n} at {when:%H:%M}: YouTube {yt_txt} · "
                          f"Facebook {('https://www.facebook.com/reel/' + fb) if fb else '❌'}")
     except Exception as e:  # noqa: BLE001
         errors.append(f"setup: {e}")
@@ -432,7 +439,27 @@ def cmd_publish(a):
     txt, body = emails.simple("Scheduled ✅", [f"{len(clips)} clip(s) for {date} are scheduled on both platforms:"]
                               + lines + ["Storage cleaned: no media kept."])
     mailer.send(f"[Soi Squad] Scheduled ✅ — {date}", txt, body)
+    if yt_manual:
+        _email_youtube_manual(date, yt_manual)
     cleanup(date)
+
+
+def _email_youtube_manual(date, items):
+    """YouTube 'manual' mode: send the files and the exact metadata to schedule in the YouTube Studio app."""
+    from . import emails, mailer, qa
+    lines, files = ["วิธีตั้งเวลาในแอป YouTube Studio (คลิปละ ~1 นาที): กด + → อัปโหลดวิดีโอ → เลือกไฟล์ → "
+                    "วางชื่อเรื่องและคำอธิบายด้านล่าง → ผู้ชม: ไม่ได้สร้างมาเพื่อเด็ก → ระดับการมองเห็น: "
+                    "ตั้งเวลา ตามเวลาที่ระบุ"], []
+    for n, when, mp4, s in items:
+        prev = qa.make_preview(str(mp4), mp4.with_name(f"youtube{n}.mp4"), CONFIG["video"]["preview_max_mb"])
+        files.append(prev)
+        y = s["youtube"]
+        lines += [f"<hr><b>Clip {n} — schedule {when:%Y-%m-%d %H:%M} (Bangkok)</b> · file: {prev.name}",
+                  f"<b>Title:</b> {y['title']}",
+                  "<b>Description:</b><br>" + y["description"].replace("\n", "<br>"),
+                  f"<b>Tags:</b> {', '.join(y.get('tags', []))}"]
+    txt, body = emails.simple("YouTube: upload these yourself 📲", lines)
+    mailer.send(f"[Soi Squad] YouTube files to schedule — {date}", txt, body, attachments=files)
 
 
 # ================================================================== cleanup
