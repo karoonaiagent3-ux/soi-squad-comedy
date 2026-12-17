@@ -20,7 +20,7 @@ WORK = Path(os.environ.get("SSC_WORK", ROOT / "work"))
 
 SECRET_NAMES = ["GMAIL_APP_PASSWORD", "YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN",
                 "FB_PAGE_ID", "FB_PAGE_TOKEN", "FB_SYSTEM_USER_TOKEN", "GEMINI_API_KEY",
-                "OWNER_EMAIL", "GMAIL_ADDRESS", "APPROVER_EMAIL", "GITHUB_TOKEN"]
+                "MAKE_YT_WEBHOOK", "OWNER_EMAIL", "GMAIL_ADDRESS", "APPROVER_EMAIL", "GITHUB_TOKEN"]
 
 
 def env(name: str, default: str = "") -> str:

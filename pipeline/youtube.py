@@ -116,3 +116,39 @@ def titles(tok: str, ids: list[str]) -> dict:
     r = requests.get(f"{API}/videos", params={"part": "snippet", "id": ",".join(ids[:50])}, headers=_h(tok), timeout=30)
     r.raise_for_status()
     return {i["id"]: i["snippet"]["title"] for i in r.json().get("items", [])}
+
+
+# ---------------------------------------------------------------- via Make.com
+# mode "make": the clip goes to a Make.com scenario (custom webhook -> YouTube "Upload a Video" -> webhook
+# response). Make's own YouTube app is audited, so scheduled uploads are not locked private. The webhook URL
+# is the MAKE_YT_WEBHOOK secret (anyone holding it could post to the channel, so it never goes in the repo).
+def _make_safe(s: str) -> str:
+    return s.replace("<", "").replace(">", "")
+
+
+def upload_via_make(mp4: Path, script: dict, publish_at: dt.datetime, workdir: Path) -> str:
+    from . import qa
+    hook = env("MAKE_YT_WEBHOOK")
+    if not hook:
+        raise RuntimeError("MAKE_YT_WEBHOOK secret is not set")
+    mk = CONFIG["youtube"].get("make", {})
+    small = qa.fit_size(str(mp4), workdir / f"make-{mp4.name}", float(mk.get("max_mb", 2.7)))
+    y = script["youtube"]
+    tags = ",".join(t.replace(",", " ").strip() for t in y["tags"][:5])
+    when = publish_at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with open(small, "rb") as f:
+        # one attempt only: a retry after a timeout could post the same Short twice
+        r = requests.post(hook, timeout=200,
+                          data={"title": _make_safe(y["title"])[:100], "description": _make_safe(y["description"])[:5000],
+                                "tags": tags, "publish_at": when, "privacy": "private", "file_name": mp4.name},
+                          files={"file": (mp4.name, f, "video/mp4")})
+    if r.status_code != 200 or not r.headers.get("content-type", "").startswith("application/json"):
+        # "Accepted" = Make queued it (scenario off or busy): it may still upload later, so don't re-post blindly
+        raise RuntimeError(f"Make webhook HTTP {r.status_code}: {r.text[:120]} (check the scenario in Make "
+                           "before re-running publish, it may have been queued)")
+    j = r.json()
+    vid = j.get("video_id")
+    if not vid:
+        raise RuntimeError(f"Make returned no video id: {j}")
+    log(f"youtube (via Make) uploaded {vid} scheduled {when} ({small.stat().st_size/1e6:.1f} MB sent)")
+    return vid

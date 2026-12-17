@@ -59,8 +59,13 @@ youtube:
   # auto   = upload + schedule through the API (needs the YouTube API audit, or videos are locked private)
   # manual = Facebook posts automatically; the owner gets an email with the files + title/description to
   #          schedule in the YouTube Studio app (use this until the audit is approved)
+  # make   = upload + schedule through a Make.com scenario (MAKE_YT_WEBHOOK secret); Make's YouTube app is
+  #          audited, so nothing is locked. Clips are re-encoded to <= make.max_mb (same 1080x1920) to stay
+  #          inside Make's free plan (5 MB/file, 512 MB/month transfer; each clip counts ~2x its size)
   # off    = Facebook only
-  mode: manual
+  mode: make
+  make:
+    max_mb: 2.7
   category_id: "23"              # Comedy
   default_language: en
   made_for_kids: false

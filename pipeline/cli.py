@@ -38,6 +38,8 @@ FIX = {
               f"gh secret set GMAIL_APP_PASSWORD -R {REPO}"),
     "youtube": ("Open Google Cloud Shell, run  python tools/get_youtube_refresh_token.py  and then:  "
                 f"gh secret set YT_REFRESH_TOKEN -R {REPO}"),
+    "make": ("In Make.com open the 'Soi Squad – YouTube Shorts uploader' scenario, switch it on, copy its webhook "
+             f"address, then run:  gh secret set MAKE_YT_WEBHOOK -R {REPO}"),
     "facebook": ("Generate a new System User token (expiry: Never) in Meta Business Settings, check it with  "
                  f"python tools/verify_facebook_token.py  and then:  gh secret set FB_SYSTEM_USER_TOKEN -R {REPO}"),
 }
@@ -57,6 +59,10 @@ def credential_checks() -> list[dict]:
     run("gmail SMTP", lambda: (mailer.smtp_login_test(), "SMTP login ok")[1])
     run("gmail IMAP", lambda: (mailer.imap_login_test(), "IMAP login ok")[1])
     run("youtube", lambda: youtube.check_channel(youtube.access_token()))
+    if str(CONFIG["youtube"].get("mode", "auto")).lower() == "make":
+        # not called: any request to the webhook would run the uploader
+        run("make webhook", lambda: "MAKE_YT_WEBHOOK set" if env("MAKE_YT_WEBHOOK").startswith("https://hook.")
+            else (_ for _ in ()).throw(RuntimeError("MAKE_YT_WEBHOOK secret missing")))
     run("facebook system token", facebook.check_system_token)
     run("facebook page token", lambda: (facebook.page_token(), "Page token ok, Page ID matches")[1])
     return results
@@ -375,8 +381,8 @@ def cmd_publish(a):
     yt_manual = []   # (slot, when, mp4, script) for the "upload these yourself" email
     try:
         if not dry_run():
-            if yt_mode == "auto":
-                ytok = youtube.access_token()
+            if yt_mode in ("auto", "make"):
+                ytok = youtube.access_token()   # reads (channel check, verify) work without the audit
                 youtube.check_channel(ytok)
             ptok = facebook.page_token()
         for n in clips:
@@ -389,12 +395,13 @@ def cmd_publish(a):
             if yt_mode == "manual":
                 yt_manual.append((n, when, mp4, s))
             if dry_run():
-                lines.append(f"Clip {n}: would schedule Facebook{' + YouTube' if yt_mode == 'auto' else ''} "
+                lines.append(f"Clip {n}: would schedule Facebook{' + YouTube' if yt_mode in ('auto', 'make') else ''} "
                              f"at {when:%H:%M} ({mp4.stat().st_size/1e6:.1f} MB)")
                 continue
-            if yt_mode == "auto" and str(n) not in st["posts"]["youtube"]:
+            if yt_mode in ("auto", "make") and str(n) not in st["posts"]["youtube"]:
                 try:
-                    vid = youtube.upload(ytok, mp4, s, when)
+                    vid = (youtube.upload_via_make(mp4, s, when, WORK) if yt_mode == "make"
+                           else youtube.upload(ytok, mp4, s, when))
                     youtube.verify(ytok, vid, when)
                     st["posts"]["youtube"][str(n)] = vid
                     _save(st, f"state: {date} youtube clip {n}")
@@ -409,7 +416,7 @@ def cmd_publish(a):
                 except Exception as e:  # noqa: BLE001
                     errors.append(f"Facebook clip {n}: {e}")
             yt, fb = st["posts"]["youtube"].get(str(n)), st["posts"]["facebook"].get(str(n))
-            yt_txt = ("https://youtu.be/" + yt) if yt else ("❌" if yt_mode == "auto" else f"({yt_mode}: not uploaded by the bot)")
+            yt_txt = ("https://youtu.be/" + yt) if yt else ("❌" if yt_mode in ("auto", "make") else f"({yt_mode}: not uploaded by the bot)")
             lines.append(f"Clip {n} at {when:%H:%M}: YouTube {yt_txt} · "
                          f"Facebook {('https://www.facebook.com/reel/' + fb) if fb else '❌'}")
     except Exception as e:  # noqa: BLE001
