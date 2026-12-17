@@ -232,7 +232,7 @@ def finalize(voice: np.ndarray, music: np.ndarray, sfx: np.ndarray, speech_mask:
     mono = voice * 1.0 + music * music_gain + sfx * 0.8
     mono = _lowpass(mono.astype(np.float64), 15000)
     target = CONFIG["audio"]["target_lufs"]
-    ceiling = 10 ** (-3.0 / 20)  # leaves headroom for AAC overshoot (gate: <= -1 dBTP after encoding)
+    ceiling = 10 ** (-4.0 / 20)  # leaves headroom for AAC overshoot (gate: <= -1 dBTP after encoding)
     for _ in range(4):
         stereo = np.stack([mono, mono], axis=1)
         mono = mono * 10 ** ((target - lufs(stereo)) / 20)
