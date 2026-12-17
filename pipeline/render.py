@@ -274,7 +274,15 @@ def render_clip(script: dict, out_dir: Path) -> dict:
         if b.kind == "end":
             put(sfx, A.sfx_pop(), b.t0 + 0.05)
             put(sfx, A.sfx_sting(), b.t0 + 0.15, 0.8)
-    music = A.music_bed(total + 1, script["seed"])
+    from . import music as M
+    if M.available():
+        style = M.pick_style(script["seed"] - script["slot"], script["scene"], roles["teller"], script["slot"])
+        music = M.render_bed(total + 1, script["seed"], style, A.SR)
+    else:
+        style = "procedural-fallback"
+        music = A.music_bed(total + 1, script["seed"])
+    script["music_style"] = style
+    log(f"music: {style}")
     mix = A.finalize(voice[:n], music, sfx, speech_mask, silent_mask)[: int(total * A.SR)]
     wav = out_dir / f"{script['id']}.wav"
     A.write_wav(wav, mix)
@@ -506,6 +514,7 @@ def render_clip(script: dict, out_dir: Path) -> dict:
     qa["kit_log"] = sorted({(r["character"], r["face"], r["spec_version"]) for r in rig.RENDER_LOG})
     qa["kit_spec_version"] = SPEC_VERSION
     qa["planned_seconds"] = round(total, 3)
+    qa["music_style"] = style
     qa["characters_expected"] = [roles["teller"], roles["reactor"]]
     (out_dir / f"{script['id']}.qa.json").write_text(json.dumps(qa, indent=1, default=list))
     log(f"rendered {mp4.name}: {total:.1f}s, {nframes} frames")

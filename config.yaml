@@ -61,7 +61,7 @@ youtube:
   made_for_kids: false
   contains_synthetic_media: false  # cartoon, clearly not realistic: no altered-content label needed
   expected_handle: "@soisquadcomedy"
-  expected_channel_id: ""          # optional; filled = strict ID check
+  expected_channel_id: "UC_6dbscHcZgPoWuCj8RY-pw"   # @soisquadcomedy
 
 facebook:
   graph_version: v27.0
