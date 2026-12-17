@@ -52,6 +52,10 @@ jokes:
   max_setup_words: 12
   max_punch_words: 8
   fuzzy_reject: 0.8
+  cheeky:                 # light, PG double-meaning jokes (innocent punchline), never crude
+    enabled: true
+    day_share: 0.5         # about every other day...
+                           # ...and then only the evening slot (19:21): ~1 clip in 6 overall
   gemini_model: gemini-2.5-flash
   gemini_fallback_models: [gemini-2.5-flash-lite, gemini-2.0-flash]
 

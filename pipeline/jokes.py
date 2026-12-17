@@ -19,6 +19,12 @@ BANNED = re.compile(
     r"hospital|pill|vaccine|suicide|bomb|terror\w*|racis\w*|fat|stupid|idiot|hate|trump|biden|"
     r"apple|google|microsoft|samsung|nike|starbucks|mcdonald\w*|coca|pepsi|disney|marvel|netflix|"
     r"tiktok|youtube|facebook|instagram|amazon|tesla|windows|iphone|android|pokemon|mario|lego)\b", re.I)
+# "cheeky" jokes (light double meaning, PG) get this extra filter: nothing crude, explicit or anatomical
+CHEEKY_BANNED = re.compile(
+    r"\b(sexy|horny|nude|nudity|strip\w*|porn\w*|orgasm\w*|condom\w*|penis|vagina|boob\w*|breast\w*|nipple\w*|"
+    r"dick|cock|pussy|balls|butt|ass|arse|booty|crotch|genital\w*|erect\w*|thong|lingerie|kinky|fetish\w*|"
+    r"affair|cheat\w*|hooker|escort|virgin\w*|pregnan\w*|teen\w*|kid\w*|child\w*|girl|boy|student|teacher|"
+    r"shit|fuck\w*|damn|hell|bitch\w*|whore|slut\w*|bastard|screw\w*|bang\w*|shag\w*|69)\b", re.I)
 # tolerated wordplay: "virus" in a computer joke is fine, so only block it outside tech
 SOFT_OK = {"virus": "tech"}
 
@@ -153,9 +159,70 @@ def candidates_bank(n: int, seed: str) -> tuple[list[dict], str]:
     return out, "bank"
 
 
+CHEEKY_PROMPT = """You write original, lightly cheeky jokes for "Soi Squad Comedy", a cartoon channel for adults with a GLOBAL
+audience. Style: innocent double meaning about dating, marriage, romance or "the bedroom", where the punchline turns out
+to be totally innocent (pillows, chores, food, naps). PG only: no explicit sex, no body parts, no nudity, no swearing,
+no cheating, no minors, nothing mean, advertiser-friendly on YouTube and Facebook.
+Write {n} DIFFERENT jokes, English only, setup <= 12 words, punchline <= 8 words, original wording, optional
+"double_tap" follow-up (<= 8 words) else null, and a deadpan reaction (<= 4 words, or "...").
+Avoid these already-used setups: {avoid}
+Return ONLY JSON: {{"jokes":[{{"topic":"...","setup":"...","punch":"...","double_tap":null,"reaction":"..."}}]}}"""
+
+
+def cheeky_day(date: str) -> bool:
+    """Deterministic per date, so a re-run picks the same way. Share of days set in config (jokes.cheeky)."""
+    ck = JC.get("cheeky", {})
+    if not ck.get("enabled"):
+        return False
+    h = int(hashlib.sha256(f"cheeky:{date}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
+    return h < float(ck.get("day_share", 0.5))
+
+
+def pick_cheeky(date: str, history: list[dict], taken: list[dict], salt: str = "") -> dict | None:
+    pools = []
+    avoid = [h["setup"] for h in history]
+    if env("GEMINI_API_KEY"):
+        try:
+            data = gemini(CHEEKY_PROMPT.format(n=6, avoid=json.dumps(avoid[-60:])))
+            pools.append([dict(j, source="gemini", score=heuristic_score(j)) for j in data.get("jokes", [])
+                          if isinstance(j, dict) and j.get("setup") and j.get("punch")])
+        except Exception as e:  # noqa: BLE001
+            log("cheeky LLM unavailable -> cheeky bank:", str(e)[:200])
+    p = DATA_DIR / "cheeky_bank.jsonl"
+    bank = [json.loads(x) for x in p.read_text().splitlines() if x.strip()] if p.exists() else []
+    random.Random(f"cheeky:{date}{salt}").shuffle(bank)
+    pools.append([dict(j, source="cheeky_bank", score=heuristic_score(j)) for j in bank])
+    for cands in pools:
+        if cands and cands[0]["source"] == "gemini":
+            cands = sorted(cands, key=lambda j: -j["score"])   # the bank stays in its per-date shuffled order
+        for j in cands:
+            why = hard_filter(j, history, taken)
+            text = f"{j.get('setup', '')} {j.get('punch', '')} {j.get('double_tap') or ''}"
+            if not why and CHEEKY_BANNED.search(text):
+                why = f"cheeky filter: {CHEEKY_BANNED.search(text).group(0)}"
+            if why:
+                log(f"  reject [cheeky] {j.get('setup', '')[:50]!r}: {why}")
+                continue
+            j["style"] = "cheeky"
+            return j
+    return None
+
+
 def pick_jokes(date: str, n_pick: int, exclude: list[dict] | None = None, salt: str = "") -> list[dict]:
+    """Dad jokes; on cheeky days (about half, see config) the evening slot (the last one) is a light,
+    PG double-meaning joke instead. Only for a full day's pick, not for a single-clip redo."""
     history = load_history()
-    taken = list(exclude or [])
+    cheeky = None
+    if n_pick >= int(CONFIG["jokes"]["pick"]) and cheeky_day(date):
+        cheeky = pick_cheeky(date, history, list(exclude or []), salt)
+        if cheeky:
+            log(f"cheeky day: evening slot gets {cheeky['setup']!r}")
+            return _pick_dad(date, n_pick - 1, exclude, salt, history, also=[cheeky]) + [cheeky]
+    return _pick_dad(date, n_pick, exclude, salt, history)
+
+
+def _pick_dad(date, n_pick, exclude, salt, history, also=()):
+    taken = list(exclude or []) + list(also)
     avoid = [h["setup"] for h in history]
     pools = []
     try:
