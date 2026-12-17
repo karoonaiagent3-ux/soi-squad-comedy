@@ -543,20 +543,32 @@ def cmd_render_test(a):
     sys.exit(0 if ok else 1)
 
 
+def cmd_check_replies(a):
+    """Diagnostic: show which owner replies for a code would be accepted. Acts on nothing."""
+    from . import mailer
+    mask_secrets_in_actions()
+    since = at_local(a.date or today(), "00:00").isoformat()
+    cmds = mailer.fetch_commands(a.code, since, [])
+    log(f"code {a.code}: {len(cmds)} accepted repl{'y' if len(cmds) == 1 else 'ies'}")
+    for c in cmds:
+        log(f"  {c['cmd']} clips={c['clips'] or 'all'} at {c['date']} ({c['why']})")
+
+
 def main():
     ap = argparse.ArgumentParser(prog="pipeline")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("healthcheck", "produce-render", "produce-email", "poll", "publish", "cleanup", "weekly",
-                 "render-test"):
+                 "render-test", "check-replies"):
         p = sub.add_parser(name)
         p.add_argument("--date", default="")
         p.add_argument("--redo", default="")
         p.add_argument("--skip-health", action="store_true")
         p.add_argument("-n", type=int, default=1)
+        p.add_argument("--code", default="")
     a = ap.parse_args()
     {"healthcheck": cmd_healthcheck, "produce-render": cmd_produce_render, "produce-email": cmd_produce_email,
      "poll": cmd_poll, "publish": cmd_publish, "cleanup": cmd_cleanup, "weekly": cmd_weekly,
-     "render-test": cmd_render_test}[a.cmd](a)
+     "render-test": cmd_render_test, "check-replies": cmd_check_replies}[a.cmd](a)
 
 
 if __name__ == "__main__":

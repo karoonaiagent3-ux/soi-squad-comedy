@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run: { type: choice, options: ["false", "true"], default: "false" }
+      check_code: { description: "diagnostic only: list accepted replies for this 4-digit code, act on nothing", default: "" }
 permissions:
   contents: write
   actions: write
@@ -31,4 +32,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
-      - run: python -m pipeline.cli poll
+      - if: ${{ inputs.check_code == '' || inputs.check_code == null }}
+        run: python -m pipeline.cli poll
+      - if: ${{ inputs.check_code != '' && inputs.check_code != null }}
+        run: python -m pipeline.cli check-replies --code "$CODE"
+        env: { CODE: "${{ inputs.check_code }}" }
