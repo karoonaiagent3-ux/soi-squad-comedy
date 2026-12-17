@@ -11,7 +11,7 @@ import urllib.parse
 import urllib.request
 
 VERSION = "v27.0"
-NEED = ["pages_manage_posts", "pages_read_engagement", "pages_show_list", "publish_video", "read_insights"]
+NEED = ["pages_manage_posts", "pages_read_engagement", "pages_show_list", "read_insights"]
 
 
 def get(path, **params):

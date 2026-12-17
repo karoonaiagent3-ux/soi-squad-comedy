@@ -61,7 +61,7 @@ Videos uploaded through the API by an **unaudited** project are locked to **priv
    * Pages → *Soi Squad Comedy* → **Full control**.
    * Apps → your app → **Full control** (Manage app).
 5. **Generate new token** → choose the app → **Token expiration: Never** → permissions:
-   `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`, `publish_video`, `read_insights` → Generate → copy.
+   `pages_manage_posts`, `pages_read_engagement`, `pages_show_list`, `read_insights` → Generate → copy. (Meta no longer lists `publish_video` for Pages; the Reels API needs only the first three.)
 6. Page ID: Business Settings → Accounts → Pages → select the Page → the ID is shown under its name.
 7. Check it (Cloud Shell): `python3 tools/verify_facebook_token.py` → all ✅.
 8. Secrets: `FB_SYSTEM_USER_TOKEN` (replaces `FB_PAGE_TOKEN`), `FB_PAGE_ID`.
