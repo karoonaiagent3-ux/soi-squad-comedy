@@ -1,0 +1,22 @@
+name: ci
+# No secrets used. Pull requests from forks never run (public repo).
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["state/**", "data/history.jsonl", "**.md"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tools/check_no_media.sh
+      - uses: ./.github/actions/setup
+        with: { render: "true" }
+      - run: python soi-squad-kit/render.py --out work/kit_contact_sheet.png
+      - run: python -m pipeline.cli render-test -n 1

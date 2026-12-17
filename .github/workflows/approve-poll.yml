@@ -1,0 +1,33 @@
+name: approve-poll
+# Every 15 min 11:00-17:45 Bangkok: read owner replies (APPROVE / REDO / REJECT), enforce the 17:45 deadline.
+on:
+  schedule:
+    - cron: "*/15 4-10 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run: { type: choice, options: ["false", "true"], default: "false" }
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: approve-poll
+  cancel-in-progress: false
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
+      OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_SYSTEM_USER_TOKEN: ${{ secrets.FB_SYSTEM_USER_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: python -m pipeline.cli poll

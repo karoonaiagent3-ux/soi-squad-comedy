@@ -1,0 +1,25 @@
+# never commit media (enforced by tools/check_no_media.sh in CI)
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+!assets/brand/logo.png
+models/
+out/
+work/
+__pycache__/
+*.pyc
+.venv/
+.env
+token.json
+client_secret*.json

@@ -1,0 +1,49 @@
+{
+  "spec_version": "2.0.0",
+  "kit_name": "soi-squad-kit",
+  "units": {"width": 600, "height": 1000, "feet_y": 1000, "centre_x": 300},
+  "outline": {"color": "#14141F", "width": 7},
+  "layers": ["back", "body", "head", "face", "accessory", "prop"],
+  "faces_required": ["talk_open", "talk_closed"],
+  "characters": {
+    "somchai": {
+      "display_name": "Uncle Sonny",
+      "role": "grumpy street-food vendor, dad-joke machine",
+      "canon": ["conical straw hat", "black moustache", "green apron", "red-striped towel on his LEFT shoulder", "sweat drop", "brow hairs", "under-eye lines", "grill body holding a moo-ping tray"],
+      "faces": ["neutral", "talk_closed", "talk_open", "smug", "laugh", "shock", "deadpan", "dizzy"],
+      "accessory": {"key": "hat", "prop": "sonny_hat"},
+      "voice": {"engine": "kokoro", "id": "am_santa", "speed": 1.0},
+      "default_role": "teller"
+    },
+    "kit": {
+      "display_name": "Kit",
+      "role": "sleepy teenage gamer, deadpan reactor",
+      "canon": ["mint hoodie with the hood up", "headphones with mic", "eye bags", "handheld console", "keychain", "plus-sign pin"],
+      "faces": ["neutral", "talk_closed", "talk_open", "deadpan", "smug", "laugh", "shock", "dizzy"],
+      "accessory": {"key": "headphones", "prop": "kit_headphones"},
+      "voice": {"engine": "kokoro", "id": "am_echo", "speed": 0.9},
+      "default_role": "reactor"
+    },
+    "ploy": {
+      "display_name": "Poppy",
+      "role": "cheerful sunshine girl",
+      "canon": ["yellow bucket hat with a pink flower", "pink hoodie with a star", "bubble tea"],
+      "faces": ["neutral", "talk_closed", "talk_open", "smug", "laugh", "shock", "deadpan", "dizzy"],
+      "accessory": {"key": "hat", "prop": "poppy_hat"},
+      "voice": {"engine": "kokoro", "id": "af_heart", "speed": 1.0},
+      "default_role": "either"
+    },
+    "boss_nui": {
+      "display_name": "Boss Benny",
+      "role": "smug schemer",
+      "canon": ["sunglasses", "purple pinstripe suit", "gold tie", "gold chain", "gold tooth", "cash fan"],
+      "faces": ["neutral", "talk_closed", "talk_open", "smug", "laugh", "shock", "deadpan", "dizzy"],
+      "accessory": {"key": "shades", "prop": "benny_shades"},
+      "voice": {"engine": "kokoro", "id": "am_michael", "speed": 1.0},
+      "default_role": "either"
+    }
+  },
+  "changelog": [
+    {"version": "2.0.0", "date": "2026-12-17", "notes": "English names; Poppy and Boss Benny rigged; full-detail Sonny (sweat drop, brow hairs, under-eye lines, grill + moo-ping tray) and Kit (mic, keychain, plus pin); voices stored here."}
+  ]
+}

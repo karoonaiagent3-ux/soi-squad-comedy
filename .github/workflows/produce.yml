@@ -1,0 +1,54 @@
+name: produce
+# ~10:30 Bangkok: scripts -> render -> QA -> artifact; waits in-job and emails at 11:10 sharp.
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 10:30 Asia/Bangkok
+    - cron: "45 3 * * *"   # backup start if the first one is dropped (idempotent)
+  workflow_dispatch:
+    inputs:
+      date: { description: "YYYY-MM-DD (Bangkok), empty = today", default: "" }
+      redo: { description: "clip numbers to regenerate, e.g. 2 or 1,3", default: "" }
+      dry_run: { description: "full pipeline, emails sent, uploads skipped", type: choice, options: ["false", "true"], default: "false" }
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: produce
+  cancel-in-progress: false
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
+      SSC_DATE: ${{ inputs.date }}
+      OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_SYSTEM_USER_TOKEN: ${{ secrets.FB_SYSTEM_USER_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with: { render: "true" }
+      - id: r
+        run: python -m pipeline.cli produce-render --redo "${{ inputs.redo }}"
+      - if: steps.r.outputs.go == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.r.outputs.artifact }}
+          path: |
+            work/out/clip*.mp4
+            work/out/clip*.json
+            work/out/sheet*.jpg
+            work/out/thumb*.jpg
+            work/out/manifest.json
+            work/out/state.json
+          retention-days: 1
+          if-no-files-found: error
+      - if: steps.r.outputs.go == 'true'
+        run: python -m pipeline.cli produce-email --redo "${{ inputs.redo }}"

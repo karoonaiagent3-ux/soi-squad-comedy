@@ -1,0 +1,71 @@
+# Soi Squad Comedy pipeline configuration (public: NO secrets here)
+paused: false              # true = nothing renders, emails or posts
+timezone: Asia/Bangkok     # UTC+7, no DST
+
+schedule:
+  approval_email: "11:10"
+  publish_times: ["18:35", "18:58", "19:21"]   # clip 1, 2, 3 on BOTH platforms
+  approval_window_start: "11:15"
+  approval_deadline: "17:45"
+  redo_cutoff: "16:30"
+  max_redos_per_day: 2
+  inline_poll_minutes: 45   # produce job keeps checking the inbox every 60 s after sending
+
+brand:
+  name: Soi Squad Comedy
+  handle: "@SoiSquadComedy"
+  logo: assets/brand/logo.png
+  end_card_text: "Follow for daily dad jokes"
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  min_seconds: 15
+  max_seconds: 25
+  preview_max_mb: 7
+  safe_top: 220       # keep key text out of the top 220 px
+  safe_bottom: 380    # ...and the bottom 380 px
+  safe_side: 60
+  min_font_px: 70
+  min_hold_s: 0.8     # every line stays fully shown >= 0.8 s after typing ends
+  scenes: [night_soi, sunset_street, neon_arcade, rooftop]
+
+audio:
+  target_lufs: -16
+  max_true_peak_db: -1.0
+  sample_rate: 48000
+
+pairings:
+  default: [somchai, kit]          # Uncle Sonny tells, Kit reacts
+  rotation:                        # used for at most 1 clip in 3
+    - [ploy, kit]
+    - [boss_nui, kit]
+    - [somchai, ploy]
+    - [boss_nui, somchai]
+    - [ploy, boss_nui]
+    - [somchai, boss_nui]
+
+jokes:
+  candidates: 12
+  pick: 3
+  max_setup_words: 12
+  max_punch_words: 8
+  fuzzy_reject: 0.8
+  gemini_model: gemini-2.5-flash
+  gemini_fallback_models: [gemini-2.5-flash-lite, gemini-2.0-flash]
+
+youtube:
+  category_id: "23"              # Comedy
+  default_language: en
+  made_for_kids: false
+  contains_synthetic_media: false  # cartoon, clearly not realistic: no altered-content label needed
+  expected_handle: "@soisquadcomedy"
+  expected_channel_id: ""          # optional; filled = strict ID check
+
+facebook:
+  graph_version: v27.0
+  page_url: https://www.facebook.com/soisquadcomedy/
+  required_scopes: [pages_manage_posts, pages_read_engagement, pages_show_list, publish_video, read_insights]
+
+hashtags: ["#dadjokes", "#shorts", "#comedy", "#puns", "#soisquad"]
