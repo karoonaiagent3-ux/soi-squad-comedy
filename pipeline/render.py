@@ -276,7 +276,7 @@ def render_clip(script: dict, out_dir: Path) -> dict:
             put(sfx, A.sfx_sting(), b.t0 + 0.15, 0.8)
     from . import music as M
     if M.available():
-        style = M.pick_style(script["seed"] - script["slot"], script["scene"], roles["teller"], script["slot"])
+        style = M.pick_style(int(script["date"].replace("-", "")), script["scene"], roles["teller"], script["slot"])
         music = M.render_bed(total + 1, script["seed"], style, A.SR)
     else:
         style = "procedural-fallback"

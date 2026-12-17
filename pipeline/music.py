@@ -64,16 +64,17 @@ def available() -> bool:
     return bool(soundfont() and shutil.which("fluidsynth"))
 
 
+ACTIVE_STYLES = ["pizzicato_sneak", "lounge_swing", "oompah_march"]  # owner's picks (2026-12-17)
+
+
 def pick_style(seed: int, scene: str, teller: str, slot: int = 1) -> str:
+    """Rotate the owner's chosen styles: the 3 clips of a day always get 3 different styles,
+    and the starting style shifts from day to day."""
     rng = random.Random(seed)
-    if teller == "boss_nui" and rng.random() < 0.7:
+    if teller == "boss_nui" and "lounge_swing" in ACTIVE_STYLES:
         return "lounge_swing"
-    pool = {"night_soi": ["pizzicato_sneak", "ukulele_bounce", "marimba_soi"],
-            "sunset_street": ["ukulele_bounce", "marimba_soi", "oompah_march"],
-            "neon_arcade": ["pizzicato_sneak", "lounge_swing", "oompah_march"],
-            "rooftop": ["lounge_swing", "pizzicato_sneak", "ukulele_bounce"]}.get(scene, list(STYLES))
-    # different style per clip of the day (slot) while still rotating day to day
-    return pool[(rng.randrange(len(pool)) + slot) % len(pool)] if slot else rng.choice(pool)
+    start = rng.randrange(len(ACTIVE_STYLES))
+    return ACTIVE_STYLES[(start + slot) % len(ACTIVE_STYLES)]
 
 
 def compose(seconds: float, seed: int, style: str) -> Path:
