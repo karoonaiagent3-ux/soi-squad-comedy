@@ -67,7 +67,7 @@ def imap_login_test():
 
 
 # ------------------------------------------------------------------ replies
-CMD_RE = re.compile(r"(?<![A-Za-z])(APPROVE|REDO|REJECT|อนุมัติ)(?![A-Za-z])[ \t:]*(\d{4})?[ \t]*([\d][\d, \t]*)?", re.I)
+CMD_RE = re.compile(r"(?<![A-Za-z])(APPROVE|REDO|REJECT|ไม่อนุมัติ|อนุมัติ|ทำใหม่)(?![A-Za-z])[ \t:]*(\d{4})?[ \t]*([\d][\d, \t]*)?", re.I)
 
 
 def _all_mail(m) -> str:
@@ -148,8 +148,12 @@ def fetch_commands(code: str, since_iso: str, processed: list[str]) -> list[dict
         if not mt:
             continue
         verb, c, nums = mt.group(1).upper(), mt.group(2), mt.group(3) or ""
-        if verb == "อนุมัติ":
-            verb = "APPROVE"
+        verb = {"อนุมัติ": "APPROVE", "ไม่อนุมัติ": "REJECT", "ทำใหม่": "REDO"}.get(verb, verb)
+        # The code may be typed in the reply, or come from the subject of the reply to our email
+        # ("Re: [Soi Squad] ... code 1234"), so a plain "อนุมัติทั้งหมด" works too.
+        subj_code = re.search(r"code (\d{4})", str(msg.get("Subject", "")))
+        if c is None and subj_code:
+            c = subj_code.group(1)
         if c != code:
             log(f"ignored reply {mid}: code missing or wrong")
             continue

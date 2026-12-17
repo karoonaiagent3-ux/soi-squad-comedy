@@ -43,12 +43,14 @@ def approval(date, code, scripts, gates, version, dry):
             f"<code>APPROVE {code} 1,3</code> → publish only those clips<br>"
             f"<code>REDO {code} 2</code> → new joke for clip 2 and a new email (max {ST['max_redos_per_day']}/day, before {ST['redo_cutoff']})<br>"
             f"<code>REJECT {code}</code> → skip today<br>"
-            f"Thai <code>อนุมัติ {code}</code> = APPROVE. Deadline {ST['approval_deadline']} (Bangkok).</div>")
+            f"ภาษาไทย (ตอบกลับอีเมลนี้ ไม่ต้องใส่รหัส): <code>อนุมัติทั้งหมด</code>, <code>อนุมัติ 1,3</code>, "
+            f"<code>ทำใหม่ 2</code>, <code>ไม่อนุมัติ</code>. Deadline {ST['approval_deadline']} (Bangkok).</div>")
     dry_note = "<p style='color:#c00'><b>DRY RUN:</b> nothing will be uploaded.</p>" if dry else ""
     body = (f"{dry_note}<p>Today's 3 clips are ready{' (version ' + str(version) + ')' if version > 0 else ''}. "
             f"The MP4 previews are attached.</p>{cmds}{''.join(rows)}")
     subject = f"[Soi Squad] Approve today's 3 clips — {date} — code {code}"
     txt = (f"Reply APPROVE {code} (all), APPROVE {code} 1,3, REDO {code} 2, or REJECT {code}. "
+           f"Thai replies to this email work without the code: อนุมัติทั้งหมด / อนุมัติ 1,3 / ทำใหม่ 2 / ไม่อนุมัติ. "
            f"Deadline {ST['approval_deadline']} Bangkok.\n\n" + "\n".join(text))
     return subject, txt, WRAP.format(body=body)
 
