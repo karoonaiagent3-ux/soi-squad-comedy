@@ -6,7 +6,7 @@
 * **Automatic pause:** a failed credential check writes `state/paused_reason` and emails "🔑 Credential problem".
   `produce` re-checks credentials before rendering, so it renders nothing while broken and resumes by itself once the check passes.
 
-## Daily replies (to the 11:10 email, from the owner address)
+## Daily replies (to the 11:10 email, from the APPROVER_EMAIL address)
 | Reply | Effect |
 |---|---|
 | `APPROVE 1234` (or `อนุมัติ 1234`) | publish all 3 |

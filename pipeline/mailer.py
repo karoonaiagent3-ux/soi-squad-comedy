@@ -12,7 +12,7 @@ from email.message import EmailMessage
 from email.utils import make_msgid, parseaddr, parsedate_to_datetime
 from pathlib import Path
 
-from .common import dry_run, env, log, owner_email
+from .common import approver_email, dry_run, env, log, owner_email
 
 SMTP_HOST, IMAP_HOST = "smtp.gmail.com", "imap.gmail.com"
 
@@ -25,12 +25,12 @@ def send(subject: str, text: str, html_body: str | None = None, inline: dict[str
          attachments: list[Path] | None = None, headers: dict | None = None) -> str:
     me = owner_email()
     if not me or not _pw():
-        raise RuntimeError("OWNER_EMAIL / GMAIL_APP_PASSWORD not configured")
+        raise RuntimeError("GMAIL_ADDRESS / GMAIL_APP_PASSWORD not configured")
     if dry_run() and not subject.startswith("[DRY RUN]"):
         subject = "[DRY RUN] " + subject
     msg = EmailMessage()
     msg["From"] = f"Soi Squad Bot <{me}>"
-    msg["To"] = me
+    msg["To"] = approver_email()
     msg["Subject"] = subject
     mid = make_msgid(domain="soisquad.local")
     msg["Message-ID"] = mid
@@ -114,7 +114,7 @@ def _dkim_ok(raw: bytes, msg) -> tuple[bool, str]:
 
 def fetch_commands(code: str, since_iso: str, processed: list[str]) -> list[dict]:
     """Owner replies containing today's code. Returns [{cmd, clips, msgid, why}] oldest first."""
-    me = owner_email().lower()
+    me = approver_email().lower()
     m = imaplib.IMAP4_SSL(IMAP_HOST, 993, ssl_context=ssl.create_default_context(), timeout=60)
     m.login(owner_email(), _pw())
     m.select(_all_mail(m), readonly=True)

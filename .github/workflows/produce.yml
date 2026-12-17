@@ -22,7 +22,8 @@ jobs:
     env:
       DRY_RUN: ${{ inputs.dry_run || 'false' }}
       SSC_DATE: ${{ inputs.date }}
-      OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      APPROVER_EMAIL: ${{ secrets.APPROVER_EMAIL }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

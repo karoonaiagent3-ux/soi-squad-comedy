@@ -11,11 +11,17 @@ Everything below works from a phone/tablet browser plus **Google Cloud Shell**
 * Actions tab → enable workflows if GitHub asks.
 * Cron jobs in public repos stop after 60 days without commits; the pipeline commits `state/` daily, so it stays alive.
 
-## 1. Gmail (sender + approver) — App Password
-1. Sign in to the owner Gmail → https://myaccount.google.com/security → turn on **2-Step Verification**.
+## 1. Gmail — sender account (App Password) + approver address
+The pipeline **sends from** one Gmail account (SMTP) and **reads replies** in that same mailbox (IMAP).
+The approval email goes **to** the approver address, and only replies from that address are obeyed.
+
+1. Sign in to the sender Gmail → https://myaccount.google.com/security → **2-Step Verification** must be on.
 2. https://myaccount.google.com/apppasswords → name it `soi-squad` → copy the 16-character password.
 3. ⚠ **Changing the Google account password revokes every App Password.** After a password change, make a new one and update the secret (section 7).
-4. Secrets: `OWNER_EMAIL` = the Gmail address (kept as a secret so it isn't published in this public repo), `GMAIL_APP_PASSWORD` = the 16 characters.
+4. Secrets (kept as secrets so the addresses aren't published in this public repo):
+   * `GMAIL_ADDRESS` = the sender Gmail (the account with the App Password)
+   * `GMAIL_APP_PASSWORD` = the 16 characters
+   * `APPROVER_EMAIL` = the address that receives the approval email and replies APPROVE
 
 ## 2. YouTube — Google Cloud project + non-expiring refresh token
 1. https://console.cloud.google.com → **New project** `soi-squad`.
@@ -67,11 +73,11 @@ and the 300+ joke local bank (`data/joke_bank.jsonl`) is the fallback.
 https://aistudio.google.com/apikey → **Create API key** → secret `GEMINI_API_KEY` (no expiry).
 
 ## 6. Add the secrets
-Web: repo → Settings → Secrets and variables → Actions → **New repository secret**, one per name below.
+Web: repo → Settings → Secrets and variables → Actions → **New repository secret**, one per name in the loop below.
 Or in Cloud Shell / Codespaces with the GitHub CLI (`gh auth login` first; you're prompted for each value, nothing is echoed):
 ```bash
 R=karoonaiagent3-ux/soi-squad-comedy
-for s in OWNER_EMAIL GMAIL_APP_PASSWORD YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN FB_PAGE_ID FB_SYSTEM_USER_TOKEN GEMINI_API_KEY; do
+for s in GMAIL_ADDRESS APPROVER_EMAIL GMAIL_APP_PASSWORD YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN FB_PAGE_ID FB_SYSTEM_USER_TOKEN GEMINI_API_KEY; do
   gh secret set $s -R $R
 done
 ```
