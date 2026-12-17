@@ -1,0 +1,365 @@
+{
+  "date": "2026-12-17",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-17T15:58:38+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-17-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-17",
+      "slot": 1,
+      "id": "2026-12-17-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "sunset_street",
+      "gag": "collapse",
+      "hook": "Fresh joke, still hot!",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "I ate a clock yesterday.",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "...",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It was very time-consuming.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! I went back for seconds!",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "I ate a clock yesterday.",
+        "punch": "It was very time-consuming.",
+        "double_tap": "WAIT! I went back for seconds!",
+        "topic": "time",
+        "source": "bank",
+        "score": 8.24
+      },
+      "youtube": {
+        "title": "Worst joke of the day?: I ate a clock yesterday. #Shorts",
+        "description": "I ate a clock yesterday. Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "I ate a clock yesterday. 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 877159783,
+      "music_style": "lounge_swing"
+    },
+    {
+      "date": "2026-12-17",
+      "slot": 2,
+      "id": "2026-12-17-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "night_soi",
+      "gag": "accessory_fly",
+      "hook": "Ready for this?",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "What's a snake's favorite subject?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "...",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "Hiss-tory.",
+          "face": "smug"
+        }
+      ],
+      "joke": {
+        "setup": "What's a snake's favorite subject?",
+        "punch": "Hiss-tory.",
+        "double_tap": null,
+        "topic": "everyday",
+        "source": "bank",
+        "score": 8.19
+      },
+      "youtube": {
+        "title": "The groan is real: What's a snake's favorite subject? #Shorts",
+        "description": "What's a snake's favorite subject? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "What's a snake's favorite subject? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 877159784,
+      "music_style": "oompah_march"
+    },
+    {
+      "date": "2026-12-17",
+      "slot": 3,
+      "id": "2026-12-17-c3",
+      "characters": {
+        "teller": "boss_nui",
+        "reactor": "somchai"
+      },
+      "names": {
+        "teller": "Boss Benny",
+        "reactor": "Uncle Sonny"
+      },
+      "scene": "rooftop",
+      "gag": "spit_take",
+      "hook": "Quick one for you...",
+      "lines": [
+        {
+          "speaker": "boss_nui",
+          "kind": "setup",
+          "text": "What's the loudest pet?",
+          "face": "talk"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "reaction",
+          "text": "...",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "punch",
+          "text": "A trum-pet.",
+          "face": "smug"
+        }
+      ],
+      "joke": {
+        "setup": "What's the loudest pet?",
+        "punch": "A trum-pet.",
+        "double_tap": null,
+        "topic": "everyday",
+        "source": "bank",
+        "score": 8.16
+      },
+      "youtube": {
+        "title": "Try not to groan: What's the loudest pet? #Shorts",
+        "description": "What's the loudest pet? Boss Benny has the answer. Uncle Sonny has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "What's the loudest pet? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 877159785,
+      "music_style": "lounge_swing"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "15.60 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-16.0 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-2.8 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 1.15 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 15.6,
+      "lufs": -16.0,
+      "peak": -2.8
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.35 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.7 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 2.06 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.351,
+      "lufs": -15.9,
+      "peak": -3.7
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.46 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-2.9 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 2.19 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['boss_nui', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.464,
+      "lufs": -15.9,
+      "peak": -2.9
+    }
+  },
+  "code": "3435",
+  "artifact": "clips-2026-12-17-v0",
+  "run_id": "50015012706"
+}
