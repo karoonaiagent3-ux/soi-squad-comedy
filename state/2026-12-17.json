@@ -1,6 +1,6 @@
 {
   "date": "2026-12-17",
-  "status": "approved",
+  "status": "publishing",
   "redo_count": 0,
   "events": [
     {
@@ -385,5 +385,9 @@
     1,
     2,
     3
-  ]
+  ],
+  "posts": {
+    "youtube": {},
+    "facebook": {}
+  }
 }
