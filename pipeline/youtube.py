@@ -150,5 +150,7 @@ def upload_via_make(mp4: Path, script: dict, publish_at: dt.datetime, workdir: P
     vid = j.get("video_id")
     if not vid:
         raise RuntimeError(f"Make returned no video id: {j}")
+    if j.get("privacy") != "private" or not j.get("publish_at", "").startswith(when[:16]):
+        raise RuntimeError(f"Make upload {vid} not scheduled as asked: {j}")
     log(f"youtube (via Make) uploaded {vid} scheduled {when} ({small.stat().st_size/1e6:.1f} MB sent)")
     return vid

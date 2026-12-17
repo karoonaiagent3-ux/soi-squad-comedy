@@ -95,7 +95,7 @@
         ]
       },
       "facebook": {
-        "caption": "I ate a clock yesterday. 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+        "caption": "I ate a clock yesterday. \ud83d\ude0f Wait for it...\n\n#dadjokes #shorts #comedy #puns"
       },
       "seed": 877159783,
       "music_style": "lounge_swing"
@@ -155,7 +155,7 @@
         ]
       },
       "facebook": {
-        "caption": "What's a snake's favorite subject? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+        "caption": "What's a snake's favorite subject? \ud83d\ude0f Wait for it...\n\n#dadjokes #shorts #comedy #puns"
       },
       "seed": 877159784,
       "music_style": "oompah_march"
@@ -215,7 +215,7 @@
         ]
       },
       "facebook": {
-        "caption": "What's the loudest pet? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+        "caption": "What's the loudest pet? \ud83d\ude0f Wait for it...\n\n#dadjokes #shorts #comedy #puns"
       },
       "seed": 877159785,
       "music_style": "lounge_swing"
@@ -396,7 +396,11 @@
     3
   ],
   "posts": {
-    "youtube": {},
+    "youtube": {
+      "1": "9HK1QHCE6I4",
+      "2": "FEQXnEFy0vc",
+      "3": "dgQHu1Na9tM"
+    },
     "facebook": {
       "1": "1177462891883598",
       "2": "2039867656678870",
