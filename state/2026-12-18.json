@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-18",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-18T11:16:15+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-18-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-18",
+      "slot": 1,
+      "id": "2026-12-18-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "neon_arcade",
+      "gag": "spit_take",
+      "hook": "I've got a good one.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "How did the morning fog cross the busy road?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Groan.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It mist the entire crossing.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Dew not try this.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "How did the morning fog cross the busy road?",
+        "punch": "It mist the entire crossing.",
+        "double_tap": "WAIT! Dew not try this.",
+        "topic": "Weather",
+        "source": "gemini",
+        "score": 9.2
+      },
+      "youtube": {
+        "title": "Wait for the punchline: How did the morning fog cross the busy road? #Shorts",
+        "description": "How did the morning fog cross the busy road? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "How did the morning fog cross the busy road? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 2502571578,
+      "music_style": "oompah_march"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": 2,
+      "id": "2026-12-18-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "sunset_street",
+      "gag": "collapse",
+      "hook": "Ready for this?",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why was the lemon chosen as the soccer captain?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Leave now.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It possessed tremendous natural zest.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Squeezed out the entire competition.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why was the lemon chosen as the soccer captain?",
+        "punch": "It possessed tremendous natural zest.",
+        "double_tap": "WAIT! Squeezed out the entire competition.",
+        "topic": "Fruit",
+        "source": "gemini",
+        "score": 8.8
+      },
+      "youtube": {
+        "title": "Wait for the punchline: Why was the lemon chosen as the soccer captain? #Shorts",
+        "description": "Why was the lemon chosen as the soccer captain? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why was the lemon chosen as the soccer captain? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 2502571579,
+      "music_style": "pizzicato_sneak"
+    },
+    {
+      "date": "2026-12-18",
+      "slot": 3,
+      "id": "2026-12-18-c3",
+      "characters": {
+        "teller": "ploy",
+        "reactor": "boss_nui"
+      },
+      "names": {
+        "teller": "Poppy",
+        "reactor": "Boss Benny"
+      },
+      "scene": "night_soi",
+      "gag": "accessory_fly",
+      "hook": "Ready for this?",
+      "lines": [
+        {
+          "speaker": "ploy",
+          "kind": "setup",
+          "text": "My partner likes it hot and heavy under the sheets.",
+          "face": "talk"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "reaction",
+          "text": "Too hot.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "punch",
+          "text": "Then turn off the electric blanket.",
+          "face": "smug"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "double_tap",
+          "text": "WAIT! I am literally melting.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "My partner likes it hot and heavy under the sheets.",
+        "punch": "Then turn off the electric blanket.",
+        "double_tap": "WAIT! I am literally melting.",
+        "topic": "bedtime warmth",
+        "source": "gemini",
+        "score": 7.34
+      },
+      "youtube": {
+        "title": "The groan is real: My partner likes it hot and heavy under the sheets. #Shorts",
+        "description": "My partner likes it hot and heavy under the sheets. Poppy has the answer. Boss Benny has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "My partner likes it hot and heavy under the sheets. 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 2502571580,
+      "music_style": "lounge_swing"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.30 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-16.0 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.4 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.3,
+      "lufs": -16.0,
+      "peak": -3.4
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "19.73 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-16.0 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.2 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 19.733333,
+      "lufs": -16.0,
+      "peak": -3.2
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "17.48 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-4.0 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "20 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['boss_nui', 'ploy']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 17.484,
+      "lufs": -15.9,
+      "peak": -4.0
+    }
+  },
+  "code": "5717",
+  "artifact": "clips-2026-12-18-v0",
+  "run_id": "50222696427"
+}
