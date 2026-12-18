@@ -24,7 +24,10 @@ CHEEKY_BANNED = re.compile(
     r"\b(sexy|horny|nude|nudity|strip\w*|porn\w*|orgasm\w*|condom\w*|penis|vagina|boob\w*|breast\w*|nipple\w*|"
     r"dick|cock|pussy|balls|butt|ass|arse|booty|crotch|genital\w*|erect\w*|thong|lingerie|kinky|fetish\w*|"
     r"affair|cheat\w*|hooker|escort|virgin\w*|pregnan\w*|teen\w*|kid\w*|child\w*|girl|boy|student|teacher|"
-    r"shit|fuck\w*|damn|hell|bitch\w*|whore|slut\w*|bastard|screw\w*|bang\w*|shag\w*|69)\b", re.I)
+    r"shit|fuck\w*|damn|hell|bitch\w*|whore|slut\w*|bastard|screw\w*|bang\w*|shag\w*|69|"
+    r"tie\w*|tied|rope\w*|handcuff\w*|cuff\w*|chain\w*|whip\w*|spank\w*|kink\w*|dominat\w*|submissive|"
+    r"on top|whatever you want|whatever i want|hard|wet|moan\w*|naughty|undress\w*|lick\w*|suck\w*|"
+    r"blow\w*|ride|riding|position\w*|toy|toys|threesome|hot tub|stripper|pole)\b", re.I)
 # tolerated wordplay: "virus" in a computer joke is fine, so only block it outside tech
 SOFT_OK = {"virus": "tech"}
 
@@ -134,7 +137,7 @@ def gemini(prompt: str, temperature=1.0) -> dict:
                 "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"}}
         for attempt in range(3):
             try:
-                r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=90)
+                r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=45)
                 if r.status_code == 404:
                     last = RuntimeError(f"{model} not found")
                     break
@@ -195,7 +198,8 @@ def candidates_bank(n: int, seed: str) -> tuple[list[dict], str]:
 CHEEKY_PROMPT = """You write original, lightly cheeky jokes for "Soi Squad Comedy", a cartoon channel for adults with a GLOBAL
 audience. Style: innocent double meaning about dating, marriage, romance or "the bedroom", where the punchline turns out
 to be totally innocent (pillows, chores, food, naps). PG only: no explicit sex, no body parts, no nudity, no swearing,
-no cheating, no minors, nothing mean, advertiser-friendly on YouTube and Facebook.
+no cheating, no minors, no bondage or kink references, nothing mean, advertiser-friendly on YouTube and Facebook.
+The SETUP on its own must be fine to read aloud at a family dinner; only the overall idea may wink.
 Write {n} DIFFERENT jokes, English only, setup <= 12 words, punchline <= 8 words, original wording, optional
 "double_tap" follow-up (<= 8 words) else null, and a deadpan reaction (<= 4 words, or "...").
 Avoid these already-used setups: {avoid}
@@ -211,14 +215,35 @@ def cheeky_day(date: str) -> bool:
     return h < float(ck.get("day_share", 0.5))
 
 
+RATE_PROMPT = """Rate each joke's content for a general audience on YouTube/Facebook ads: G, PG, PG-13 or R.
+Be strict: any bondage/kink, explicit act, body part or crude word is at least PG-13.
+Jokes: {jokes}
+Return ONLY JSON: {{"ratings":[{{"i":0,"rating":"PG"}}]}}"""
+
+
+def _rate_ok(cands: list[dict]) -> list[dict]:
+    """Second, independent check for model-written cheeky jokes: keep only G/PG. On any error keep none."""
+    try:
+        r = gemini(RATE_PROMPT.format(jokes=json.dumps(
+            [{"i": i, "setup": j["setup"], "punch": j["punch"], "double_tap": j.get("double_tap")}
+             for i, j in enumerate(cands)])), temperature=0.0)
+        ok = {int(x["i"]) for x in r.get("ratings", []) if str(x.get("rating", "")).upper() in ("G", "PG")}
+        return [j for i, j in enumerate(cands) if i in ok]
+    except Exception as e:  # noqa: BLE001
+        log("cheeky rating failed, using the bank only:", str(e)[:150])
+        return []
+
+
 def pick_cheeky(date: str, history: list[dict], taken: list[dict], salt: str = "") -> dict | None:
     pools = []
     avoid = [h["setup"] for h in history]
     if env("GEMINI_API_KEY"):
         try:
             data = gemini(CHEEKY_PROMPT.format(n=6, avoid=json.dumps(avoid[-60:])))
-            pools.append([dict(j, source="gemini", score=heuristic_score(j)) for j in data.get("jokes", [])
-                          if isinstance(j, dict) and j.get("setup") and j.get("punch")])
+            gen = [dict(j, source="gemini", score=heuristic_score(j)) for j in data.get("jokes", [])
+                   if isinstance(j, dict) and j.get("setup") and j.get("punch")]
+            gen = [j for j in gen if not CHEEKY_BANNED.search(f"{j['setup']} {j['punch']} {j.get('double_tap') or ''}")]
+            pools.append(_rate_ok(gen) if gen else [])
         except Exception as e:  # noqa: BLE001
             log("cheeky LLM unavailable -> cheeky bank:", str(e)[:200])
     p = DATA_DIR / "cheeky_bank.jsonl"
