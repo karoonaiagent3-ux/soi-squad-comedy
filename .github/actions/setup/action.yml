@@ -3,6 +3,8 @@ description: Python 3.12 + deps (+ ffmpeg and cached kokoro TTS models when rend
 inputs:
   render:
     default: "false"
+  ffmpeg:
+    default: "false"   # ffmpeg only (publish re-encodes clips for Make)
 runs:
   using: composite
   steps:
@@ -12,6 +14,12 @@ runs:
         cache: pip
     - shell: bash
       run: pip install -q -r requirements.txt
+    - if: inputs.ffmpeg == 'true' && inputs.render != 'true'
+      shell: bash
+      run: |
+        sudo apt-get update -q
+        sudo apt-get install -y -q --no-install-recommends ffmpeg
+        ffprobe -version | head -1
     - if: inputs.render == 'true'
       shell: bash
       run: |

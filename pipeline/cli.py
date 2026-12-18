@@ -395,8 +395,14 @@ def cmd_publish(a):
             mp4 = src / f"clip{n}.mp4"
             when = at_local(date, ST["publish_times"][n - 1])
             if when < now() + dt.timedelta(minutes=12) and not dry_run():
-                errors.append(f"clip {n}: slot {when:%H:%M} too close or past")
-                continue
+                done_fb = str(n) in st["posts"]["facebook"]
+                if done_fb and yt_mode in ("auto", "make") and str(n) not in st["posts"]["youtube"]:
+                    # re-run after a failure: Facebook already went out, so put the YouTube copy up soon
+                    when = now() + dt.timedelta(minutes=15 + 5 * n)
+                    log(f"clip {n}: slot passed, YouTube rescheduled to {when:%H:%M}")
+                elif not done_fb:
+                    errors.append(f"clip {n}: slot {when:%H:%M} too close or past")
+                    continue
             if yt_mode == "manual":
                 yt_manual.append((n, when, mp4, s))
             if dry_run():
