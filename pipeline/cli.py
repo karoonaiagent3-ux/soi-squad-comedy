@@ -40,6 +40,8 @@ FIX = {
                 f"gh secret set YT_REFRESH_TOKEN -R {REPO}"),
     "make": ("In Make.com open the 'Soi Squad – YouTube Shorts uploader' scenario, switch it on, copy its webhook "
              f"address, then run:  gh secret set MAKE_YT_WEBHOOK -R {REPO}"),
+    "gemini": ("Create a new key at https://aistudio.google.com/apikey, then run:  "
+               f"gh secret set GEMINI_API_KEY -R {REPO}  (without it, jokes come from the local bank)"),
     "facebook": ("Generate a new System User token (expiry: Never) in Meta Business Settings, check it with  "
                  f"python tools/verify_facebook_token.py  and then:  gh secret set FB_SYSTEM_USER_TOKEN -R {REPO}"),
 }
@@ -63,6 +65,9 @@ def credential_checks() -> list[dict]:
         # not called: any request to the webhook would run the uploader
         run("make webhook", lambda: "MAKE_YT_WEBHOOK set" if env("MAKE_YT_WEBHOOK").startswith("https://hook.")
             else (_ for _ in ()).throw(RuntimeError("MAKE_YT_WEBHOOK secret missing")))
+    if env("GEMINI_API_KEY"):
+        from . import jokes
+        run("gemini", lambda: "models: " + ", ".join(jokes._gemini_models(env("GEMINI_API_KEY"))[:3]))
     run("facebook system token", facebook.check_system_token)
     run("facebook page token", lambda: (facebook.page_token(), "Page token ok, Page ID matches")[1])
     return results

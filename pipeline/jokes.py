@@ -93,18 +93,51 @@ def _json_from(text: str) -> dict:
     return json.loads(text[s:e + 1])
 
 
+_MODELS: list[str] = []
+
+
+def _gemini_models(key: str) -> list[str]:
+    """Configured models first, then whatever Flash models the API lists right now (model names get retired,
+    and a 404 for a retired name should not knock the channel back to the local bank)."""
+    if _MODELS:
+        return _MODELS
+    want = [JC["gemini_model"], *JC.get("gemini_fallback_models", [])]
+    try:
+        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"pageSize": 200},
+                         headers={"x-goog-api-key": key}, timeout=30)
+        r.raise_for_status()
+        live = [m["name"].split("/", 1)[1] for m in r.json().get("models", [])
+                if "generateContent" in m.get("supportedGenerationMethods", [])]
+        flash = [m for m in live if "flash" in m and not any(x in m for x in ("image", "tts", "audio", "live", "exp"))]
+
+        def ver(m):
+            nums = re.findall(r"\d+(?:\.\d+)?", m)
+            return (float(nums[0]) if nums else 0.0, "lite" not in m, "preview" not in m)
+        flash.sort(key=ver, reverse=True)
+        _MODELS.extend([m for m in want if m in live] + [m for m in flash if m not in want][:3])
+        log("gemini models:", ", ".join(_MODELS) or "none listed")
+    except Exception as e:  # noqa: BLE001
+        log("gemini model list failed:", str(e)[:150])
+    if not _MODELS:
+        _MODELS.extend(want)
+    return _MODELS
+
+
 def gemini(prompt: str, temperature=1.0) -> dict:
     key = env("GEMINI_API_KEY")
     if not key:
         raise RuntimeError("GEMINI_API_KEY not set")
     last = None
-    for model in [JC["gemini_model"], *JC.get("gemini_fallback_models", [])]:
+    for model in _gemini_models(key):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
                 "generationConfig": {"temperature": temperature, "responseMimeType": "application/json"}}
         for attempt in range(3):
             try:
                 r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=90)
+                if r.status_code == 404:
+                    last = RuntimeError(f"{model} not found")
+                    break
                 if r.status_code in (429, 500, 503):
                     raise RuntimeError(f"{model} HTTP {r.status_code}")
                 r.raise_for_status()
