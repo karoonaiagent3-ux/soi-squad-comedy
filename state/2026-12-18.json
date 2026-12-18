@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "status": "publishing",
+  "status": "error_publish",
   "redo_count": 0,
   "events": [
     {
@@ -21,6 +21,14 @@
         1,
         2,
         3
+      ]
+    },
+    {
+      "t": "2026-12-18T11:54:10+07:00",
+      "what": "publish errors",
+      "errors": [
+        "YouTube clip 2: [Errno 2] No such file or directory: 'ffprobe'",
+        "YouTube clip 3: [Errno 2] No such file or directory: 'ffprobe'"
       ]
     }
   ],
