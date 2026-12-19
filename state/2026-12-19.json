@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "status": "publishing",
+  "status": "published",
   "redo_count": 0,
   "events": [
     {
@@ -21,6 +21,15 @@
     {
       "t": "2026-12-19T19:30:07+07:00",
       "what": "approved late by owner (rescue)",
+      "clips": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "t": "2026-12-19T19:32:11+07:00",
+      "what": "published",
       "clips": [
         1,
         2,
