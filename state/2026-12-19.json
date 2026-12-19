@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-19",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-19T11:10:53+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-19-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-19",
+      "slot": 1,
+      "id": "2026-12-19-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "rooftop",
+      "gag": "spit_take",
+      "hook": "Ready for this?",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why are mountains so funny?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Summit else.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "They are hill-arious.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Peak comedy.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why are mountains so funny?",
+        "punch": "They are hill-arious.",
+        "double_tap": "WAIT! Peak comedy.",
+        "topic": "Geography",
+        "source": "gemini",
+        "score": 9.7
+      },
+      "youtube": {
+        "title": "Try not to groan: Why are mountains so funny? #Shorts",
+        "description": "Why are mountains so funny? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why are mountains so funny? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 3472391042,
+      "music_style": "pizzicato_sneak"
+    },
+    {
+      "date": "2026-12-19",
+      "slot": 2,
+      "id": "2026-12-19-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "neon_arcade",
+      "gag": "accessory_fly",
+      "hook": "Okay, hear me out.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the espresso file a police report?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Too bitter.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It got mugged.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! And grounds for arrest were clear.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the espresso file a police report?",
+        "punch": "It got mugged.",
+        "double_tap": "WAIT! And grounds for arrest were clear.",
+        "topic": "Coffee",
+        "source": "gemini",
+        "score": 9.2
+      },
+      "youtube": {
+        "title": "Wait for the punchline: Why did the espresso file a police report? #Shorts",
+        "description": "Why did the espresso file a police report? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the espresso file a police report? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 3472391043,
+      "music_style": "lounge_swing"
+    },
+    {
+      "date": "2026-12-19",
+      "slot": 3,
+      "id": "2026-12-19-c3",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "boss_nui"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Boss Benny"
+      },
+      "scene": "sunset_street",
+      "gag": "collapse",
+      "hook": "Psst... listen.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "My husband handles the heavy lifting in bed.",
+          "face": "talk"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "reaction",
+          "text": "Heavy duty.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "He fluffs the extra pillows.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! True partnership right there.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "My husband handles the heavy lifting in bed.",
+        "punch": "He fluffs the extra pillows.",
+        "double_tap": "WAIT! True partnership right there.",
+        "topic": "marriage",
+        "source": "gemini",
+        "score": 7.73
+      },
+      "youtube": {
+        "title": "The groan is real: My husband handles the heavy lifting in bed. #Shorts",
+        "description": "My husband handles the heavy lifting in bed. Uncle Sonny has the answer. Boss Benny has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "My husband handles the heavy lifting in bed. 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 3472391044,
+      "music_style": "oompah_march"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "15.82 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.5 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 1.07 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 15.821,
+      "lufs": -15.9,
+      "peak": -3.5
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.33 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.8 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.333333,
+      "lufs": -15.9,
+      "peak": -3.8
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "18.10 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.8 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "20 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['boss_nui', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 18.1,
+      "lufs": -15.9,
+      "peak": -3.8
+    }
+  },
+  "code": "5280",
+  "artifact": "clips-2026-12-19-v0",
+  "run_id": "50440903957"
+}
