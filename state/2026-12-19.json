@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "status": "emailed",
+  "status": "skipped",
   "redo_count": 0,
   "events": [
     {
@@ -13,6 +13,10 @@
       "t": "2026-12-19T11:11:02+07:00",
       "what": "approval email sent",
       "version": 0
+    },
+    {
+      "t": "2026-12-19T17:58:00+07:00",
+      "what": "deadline passed"
     }
   ],
   "scripts": [
