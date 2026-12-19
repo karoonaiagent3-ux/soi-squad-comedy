@@ -309,7 +309,7 @@ def handle_replies(date) -> bool:
             _save(st, f"state: {date} rejected")
             txt, body = emails.simple("Skipped today", [f"REJECT received for {date}. Nothing will be posted."])
             mailer.send(f"[Soi Squad] Skipped today — {date}", txt, body)
-            cleanup(date)
+            # clips are kept (7 days): media is only deleted after it has been posted
             return True
         if c["cmd"] == "REDO":
             late = now() > at_local(date, ST["redo_cutoff"])
@@ -332,9 +332,9 @@ def handle_replies(date) -> bool:
         event(st, "deadline passed")
         _save(st, f"state: {date} skipped (no approval)")
         txt, body = emails.simple("Skipped today", [f"No approval for {date} by {ST['approval_deadline']}. "
-                                                    "Nothing was posted. Storage cleaned."])
+                                                    "Nothing was posted. The clips are kept for 7 days: "
+                                                    "ask Claude to post them late if you still want them."])
         mailer.send(f"[Soi Squad] Skipped today — {date}", txt, body)
-        cleanup(date)
         return True
     return False
 
@@ -486,6 +486,8 @@ def _email_youtube_manual(date, items):
 
 # ================================================================== cleanup
 def cleanup(date):
+    """Only after a successful publish: deletes THAT day's clip artifacts. Other days' clips (not yet posted,
+    skipped, rejected) are never touched here; they expire on their own after 7 days."""
     shutil.rmtree(WORK, ignore_errors=True)
     if env("GITHUB_ACTIONS") != "true":
         return
@@ -496,7 +498,7 @@ def cleanup(date):
         if not arts:
             break
         for x in arts:
-            if x["name"].startswith("clips-"):
+            if x["name"].startswith(f"clips-{date}-") and not x["name"].endswith("-dry"):
                 gh_api("DELETE", f"actions/artifacts/{x['id']}")
                 removed += 1
         page += 1
