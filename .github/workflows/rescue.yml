@@ -1,0 +1,35 @@
+name: rescue
+# Owner approved after the deadline: re-render that day's same scripts and post tonight at catch-up times.
+on:
+  workflow_dispatch:
+    inputs:
+      date: { description: "YYYY-MM-DD (Bangkok)", default: "" }
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  rescue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DRY_RUN: ${{ inputs.dry_run || 'false' }}
+      SSC_DATE: ${{ inputs.date }}
+      GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+      APPROVER_EMAIL: ${{ secrets.APPROVER_EMAIL }}
+      GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      MAKE_YT_WEBHOOK: ${{ secrets.MAKE_YT_WEBHOOK }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_SYSTEM_USER_TOKEN: ${{ secrets.FB_SYSTEM_USER_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with: { render: "true" }
+      - run: python -m pipeline.cli rescue --date "${{ inputs.date }}"

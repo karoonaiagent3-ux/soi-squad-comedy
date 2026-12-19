@@ -377,7 +377,7 @@ def cmd_publish(a):
     st["status"] = "publishing"
     st.setdefault("posts", {"youtube": {}, "facebook": {}})
     _save(st, f"state: {date} publishing")
-    if dry_run() and (OUT / "clip1.mp4").exists():
+    if (OUT / "clip1.mp4").exists() and (dry_run() or env("SSC_CATCHUP") == "1"):
         src = OUT
     elif not (src / "clip1.mp4").exists():
         _download_artifact(st["artifact"], src)
@@ -400,6 +400,10 @@ def cmd_publish(a):
                     # re-run after a failure: Facebook already went out, so put the YouTube copy up soon
                     when = now() + dt.timedelta(minutes=15 + 5 * n)
                     log(f"clip {n}: slot passed, YouTube rescheduled to {when:%H:%M}")
+                elif not done_fb and env("SSC_CATCHUP") == "1":
+                    # owner approved late (rescue run): new times tonight, 25 min apart
+                    when = now() + dt.timedelta(minutes=15 + 25 * clips.index(n))
+                    log(f"clip {n}: slot passed, catch-up time {when:%H:%M}")
                 elif not done_fb:
                     errors.append(f"clip {n}: slot {when:%H:%M} too close or past")
                     continue
@@ -508,6 +512,33 @@ def cleanup(date):
     log(f"cleanup: removed {removed} media artifacts, {len(left)} left")
 
 
+def cmd_rescue(a):
+    """Owner approved after the deadline (in chat): re-render the day's SAME scripts from state, then publish
+    straight away at catch-up times tonight. Run via the rescue workflow only on the owner's say-so."""
+    from . import qa, render
+    from soi_squad import SPEC_VERSION
+    mask_secrets_in_actions()
+    date = a.date or today()
+    st = _load(date)
+    if st.get("status") not in ("skipped", "error_publish", "approved", "publishing"):
+        return log(f"{date}: status {st.get('status')}; rescue not needed")
+    OUT.mkdir(parents=True, exist_ok=True)
+    for s in st["scripts"]:
+        r = render.render_clip(s, OUT)
+        g = qa.run_gates(r["mp4"], r["qa"], SPEC_VERSION)
+        for c in g["checks"]:
+            log(f"  clip {s['slot']} {'PASS' if c['ok'] else 'FAIL'} {c['gate']}: {c['detail']}")
+        if not g["ok"]:
+            raise RuntimeError(f"clip {s['slot']} failed QA on re-render")
+        shutil.move(r["mp4"], OUT / f"clip{s['slot']}.mp4")
+    st["approved_clips"] = st.get("approved_clips") or sorted(s["slot"] for s in st["scripts"])
+    st["status"] = "approved"
+    event(st, "approved late by owner (rescue)", clips=st["approved_clips"])
+    _save(st, f"state: {date} approved late (rescue)")
+    os.environ["SSC_CATCHUP"] = "1"
+    cmd_publish(a)
+
+
 def cmd_cleanup(a):
     cleanup(a.date or today())
 
@@ -603,7 +634,7 @@ def main():
     ap = argparse.ArgumentParser(prog="pipeline")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("healthcheck", "produce-render", "produce-email", "poll", "publish", "cleanup", "weekly",
-                 "render-test", "check-replies"):
+                 "render-test", "check-replies", "rescue"):
         p = sub.add_parser(name)
         p.add_argument("--date", default="")
         p.add_argument("--redo", default="")
@@ -613,7 +644,8 @@ def main():
     a = ap.parse_args()
     {"healthcheck": cmd_healthcheck, "produce-render": cmd_produce_render, "produce-email": cmd_produce_email,
      "poll": cmd_poll, "publish": cmd_publish, "cleanup": cmd_cleanup, "weekly": cmd_weekly,
-     "render-test": cmd_render_test, "check-replies": cmd_check_replies}[a.cmd](a)
+     "render-test": cmd_render_test, "check-replies": cmd_check_replies,
+     "rescue": cmd_rescue}[a.cmd](a)
 
 
 if __name__ == "__main__":
