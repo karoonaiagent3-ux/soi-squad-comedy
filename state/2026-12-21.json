@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-21",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-21T11:28:37+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-21-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-21",
+      "slot": 1,
+      "id": "2026-12-21-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "sunset_street",
+      "gag": "collapse",
+      "hook": "Okay, hear me out.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why do ghosts love riding elevators?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Spookily bad.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It lifts their spirits.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Such uplifting stories.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why do ghosts love riding elevators?",
+        "punch": "It lifts their spirits.",
+        "double_tap": "WAIT! Such uplifting stories.",
+        "topic": "ghost",
+        "source": "gemini",
+        "score": 9.3
+      },
+      "youtube": {
+        "title": "Try not to groan: Why do ghosts love riding elevators? #Shorts",
+        "description": "Why do ghosts love riding elevators? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why do ghosts love riding elevators? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 3471228063,
+      "music_style": "lounge_swing"
+    },
+    {
+      "date": "2026-12-21",
+      "slot": 2,
+      "id": "2026-12-21-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "night_soi",
+      "gag": "spit_take",
+      "hook": "Fresh joke, still hot!",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the broom get a promotion?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Bristling with rage.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It swept the competition away.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Cleaned up the board.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the broom get a promotion?",
+        "punch": "It swept the competition away.",
+        "double_tap": "WAIT! Cleaned up the board.",
+        "topic": "broom",
+        "source": "gemini",
+        "score": 9.0
+      },
+      "youtube": {
+        "title": "Wait for the punchline: Why did the broom get a promotion? #Shorts",
+        "description": "Why did the broom get a promotion? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the broom get a promotion? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 3471228064,
+      "music_style": "oompah_march"
+    },
+    {
+      "date": "2026-12-21",
+      "slot": 3,
+      "id": "2026-12-21-c3",
+      "characters": {
+        "teller": "boss_nui",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Boss Benny",
+        "reactor": "Kit"
+      },
+      "scene": "rooftop",
+      "gag": "accessory_fly",
+      "hook": "Fresh joke, still hot!",
+      "lines": [
+        {
+          "speaker": "boss_nui",
+          "kind": "setup",
+          "text": "My wife begged me to keep going all night long.",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Brrr.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "punch",
+          "text": "Our electric blanket was unplugged.",
+          "face": "smug"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "double_tap",
+          "text": "WAIT! We were freezing.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "My wife begged me to keep going all night long.",
+        "punch": "Our electric blanket was unplugged.",
+        "double_tap": "WAIT! We were freezing.",
+        "topic": "Winter Nights",
+        "source": "gemini",
+        "score": 7.49
+      },
+      "youtube": {
+        "title": "This joke should be illegal: My wife begged me to keep going all night long. #Shorts",
+        "description": "My wife begged me to keep going all night long. Boss Benny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "My wife begged me to keep going all night long. 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 3471228065,
+      "music_style": "lounge_swing"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.65 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-16.0 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.3 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.651,
+      "lufs": -16.0,
+      "peak": -3.3
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.30 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-4.0 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "20 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.296,
+      "lufs": -15.8,
+      "peak": -4.0
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.66 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.6 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "20 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['boss_nui', 'kit']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.665,
+      "lufs": -15.9,
+      "peak": -3.6
+    }
+  },
+  "code": "7367",
+  "artifact": "clips-2026-12-21-v0",
+  "run_id": "50727307431"
+}
