@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-22",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-22T11:22:07+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-22-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-22",
+      "slot": 1,
+      "id": "2026-12-22-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "neon_arcade",
+      "gag": "collapse",
+      "hook": "This one's a classic.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "What do you call a bear with no teeth?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Chew on that.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "A gummy bear.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Sweet but fierce.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "What do you call a bear with no teeth?",
+        "punch": "A gummy bear.",
+        "double_tap": "WAIT! Sweet but fierce.",
+        "topic": "Animals",
+        "source": "gemini",
+        "score": 9.0
+      },
+      "youtube": {
+        "title": "This joke should be illegal: What do you call a bear with no teeth? #Shorts",
+        "description": "What do you call a bear with no teeth? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "What do you call a bear with no teeth? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 454396167,
+      "music_style": "oompah_march"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": 2,
+      "id": "2026-12-22-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "sunset_street",
+      "gag": "accessory_fly",
+      "hook": "Okay, hear me out.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the muffin blush?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Warm and sweet.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It saw the butter coming.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Toast was watching too.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the muffin blush?",
+        "punch": "It saw the butter coming.",
+        "double_tap": "WAIT! Toast was watching too.",
+        "topic": "Bakery",
+        "source": "gemini",
+        "score": 8.2
+      },
+      "youtube": {
+        "title": "Kit was NOT ready: Why did the muffin blush? #Shorts",
+        "description": "Why did the muffin blush? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the muffin blush? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 454396168,
+      "music_style": "pizzicato_sneak"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": 3,
+      "id": "2026-12-22-c3",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "ploy"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Poppy"
+      },
+      "scene": "night_soi",
+      "gag": "spit_take",
+      "hook": "Psst... listen.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "We spend hours tossing and turning together.",
+          "face": "talk"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "reaction",
+          "text": "Sigh.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "The mattress tag is gone.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Pure rebellion.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "We spend hours tossing and turning together.",
+        "punch": "The mattress tag is gone.",
+        "double_tap": "WAIT! Pure rebellion.",
+        "topic": "bedroom",
+        "source": "gemini",
+        "score": 7.85
+      },
+      "youtube": {
+        "title": "Worst joke of the day?: We spend hours tossing and turning together. #Shorts",
+        "description": "We spend hours tossing and turning together. Uncle Sonny has the answer. Poppy has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "We spend hours tossing and turning together. 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 454396169,
+      "music_style": "lounge_swing"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "15.09 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.5 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 15.085,
+      "lufs": -15.9,
+      "peak": -3.5
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "15.63 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-16.0 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.4 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 15.633333,
+      "lufs": -16.0,
+      "peak": -3.4
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "15.75 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-2.4 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['ploy', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 15.75,
+      "lufs": -15.8,
+      "peak": -2.4
+    }
+  },
+  "code": "5675",
+  "artifact": "clips-2026-12-22-v0",
+  "run_id": "50970129779"
+}
