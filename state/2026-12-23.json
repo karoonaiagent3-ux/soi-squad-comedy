@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-23",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-23T11:23:24+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-23-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-23",
+      "slot": 1,
+      "id": "2026-12-23-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "rooftop",
+      "gag": "spit_take",
+      "hook": "Brace yourself.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the moon decline the evening meal?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Zero appetite.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "Because it was already entirely full.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Just going through a phase.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the moon decline the evening meal?",
+        "punch": "Because it was already entirely full.",
+        "double_tap": "WAIT! Just going through a phase.",
+        "topic": "Astronomy",
+        "source": "gemini",
+        "score": 9.2
+      },
+      "youtube": {
+        "title": "Kit was NOT ready: Why did the moon decline the evening meal? #Shorts",
+        "description": "Why did the moon decline the evening meal? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the moon decline the evening meal? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 652371244,
+      "music_style": "pizzicato_sneak"
+    },
+    {
+      "date": "2026-12-23",
+      "slot": 2,
+      "id": "2026-12-23-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "neon_arcade",
+      "gag": "collapse",
+      "hook": "Brace yourself.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the garden tomato run so fast?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Pure sauce.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It wanted to ketchup with others.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Now it is red-faced.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the garden tomato run so fast?",
+        "punch": "It wanted to ketchup with others.",
+        "double_tap": "WAIT! Now it is red-faced.",
+        "topic": "Vegetables",
+        "source": "gemini",
+        "score": 9.0
+      },
+      "youtube": {
+        "title": "Kit was NOT ready: Why did the garden tomato run so fast? #Shorts",
+        "description": "Why did the garden tomato run so fast? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the garden tomato run so fast? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 652371245,
+      "music_style": "lounge_swing"
+    },
+    {
+      "date": "2026-12-23",
+      "slot": 3,
+      "id": "2026-12-23-c3",
+      "characters": {
+        "teller": "boss_nui",
+        "reactor": "somchai"
+      },
+      "names": {
+        "teller": "Boss Benny",
+        "reactor": "Uncle Sonny"
+      },
+      "scene": "sunset_street",
+      "gag": "accessory_fly",
+      "hook": "Fresh joke, still hot!",
+      "lines": [
+        {
+          "speaker": "boss_nui",
+          "kind": "setup",
+          "text": "We spend every single night tangled in deep passion.",
+          "face": "talk"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "reaction",
+          "text": "Classic.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "punch",
+          "text": "Fighting over the quilt again.",
+          "face": "smug"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "double_tap",
+          "text": "WAIT! It is ruthless.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "We spend every single night tangled in deep passion.",
+        "punch": "Fighting over the quilt again.",
+        "double_tap": "WAIT! It is ruthless.",
+        "topic": "marriage",
+        "source": "gemini",
+        "score": 7.61
+      },
+      "youtube": {
+        "title": "Try not to groan: We spend every single night tangled in deep passion. #Shorts",
+        "description": "We spend every single night tangled in deep passion. Boss Benny has the answer. Uncle Sonny has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "We spend every single night tangled in deep passion. 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 652371246,
+      "music_style": "lounge_swing"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "18.90 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.2 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 18.9,
+      "lufs": -15.9,
+      "peak": -3.2
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.70 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.6 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "20 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.698,
+      "lufs": -15.9,
+      "peak": -3.6
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.63 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-2.9 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "20 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['boss_nui', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.633333,
+      "lufs": -15.9,
+      "peak": -2.9
+    }
+  },
+  "code": "8401",
+  "artifact": "clips-2026-12-23-v0",
+  "run_id": "51245298821"
+}
