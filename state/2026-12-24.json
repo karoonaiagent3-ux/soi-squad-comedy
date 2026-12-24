@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "status": "emailed",
+  "status": "approved",
   "redo_count": 0,
   "events": [
     {
@@ -13,6 +13,15 @@
       "t": "2026-12-24T11:23:43+07:00",
       "what": "approval email sent",
       "version": 0
+    },
+    {
+      "t": "2026-12-24T14:50:43+07:00",
+      "what": "approved",
+      "clips": [
+        1,
+        2,
+        3
+      ]
     }
   ],
   "scripts": [
@@ -381,5 +390,12 @@
   "run_id": "51507533622",
   "email_message_id": "<179808621801.4384.12223437949393773936@soisquad.local>",
   "email_sent_at": "2026-12-24T11:23:38+07:00",
-  "processed_replies": []
+  "processed_replies": [
+    "<10EB86D6-2547-4178-8828-96DB34F408D9@gmail.com>"
+  ],
+  "approved_clips": [
+    1,
+    2,
+    3
+  ]
 }
