@@ -1,6 +1,6 @@
 {
   "date": "2026-12-24",
-  "status": "publishing",
+  "status": "published",
   "redo_count": 0,
   "events": [
     {
@@ -17,6 +17,15 @@
     {
       "t": "2026-12-24T14:50:43+07:00",
       "what": "approved",
+      "clips": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "t": "2026-12-24T14:53:05+07:00",
+      "what": "published",
       "clips": [
         1,
         2,
