@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-24",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-24T11:23:34+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-24-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-24",
+      "slot": 1,
+      "id": "2026-12-24-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "night_soi",
+      "gag": "accessory_fly",
+      "hook": "Fresh joke, still hot!",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the scarecrow get a promotion?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Outstanding.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "He was outstanding in his field.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Straw boss.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the scarecrow get a promotion?",
+        "punch": "He was outstanding in his field.",
+        "double_tap": "WAIT! Straw boss.",
+        "topic": "Scarecrows",
+        "source": "gemini",
+        "score": 9.2
+      },
+      "youtube": {
+        "title": "You'll groan at this one: Why did the scarecrow get a promotion? #Shorts",
+        "description": "Why did the scarecrow get a promotion? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the scarecrow get a promotion? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 4029431063,
+      "music_style": "lounge_swing"
+    },
+    {
+      "date": "2026-12-24",
+      "slot": 2,
+      "id": "2026-12-24-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "rooftop",
+      "gag": "collapse",
+      "hook": "Ready for this?",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why do elevator jokes work so well?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Elevating.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "They operate on many levels.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Going up?",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why do elevator jokes work so well?",
+        "punch": "They operate on many levels.",
+        "double_tap": "WAIT! Going up?",
+        "topic": "Elevators",
+        "source": "gemini",
+        "score": 8.7
+      },
+      "youtube": {
+        "title": "The groan is real: Why do elevator jokes work so well? #Shorts",
+        "description": "Why do elevator jokes work so well? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why do elevator jokes work so well? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 4029431064,
+      "music_style": "oompah_march"
+    },
+    {
+      "date": "2026-12-24",
+      "slot": 3,
+      "id": "2026-12-24-c3",
+      "characters": {
+        "teller": "ploy",
+        "reactor": "boss_nui"
+      },
+      "names": {
+        "teller": "Poppy",
+        "reactor": "Boss Benny"
+      },
+      "scene": "neon_arcade",
+      "gag": "spit_take",
+      "hook": "Okay, hear me out.",
+      "lines": [
+        {
+          "speaker": "ploy",
+          "kind": "setup",
+          "text": "Why are bicycles so humble?",
+          "face": "talk"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "reaction",
+          "text": "Roll your eyes.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "punch",
+          "text": "They cannot stand on their own.",
+          "face": "smug"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "double_tap",
+          "text": "WAIT! Always two tired.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why are bicycles so humble?",
+        "punch": "They cannot stand on their own.",
+        "double_tap": "WAIT! Always two tired.",
+        "topic": "Bicycles",
+        "source": "gemini",
+        "score": 8.5
+      },
+      "youtube": {
+        "title": "Worst joke of the day?: Why are bicycles so humble? #Shorts",
+        "description": "Why are bicycles so humble? Poppy has the answer. Boss Benny has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why are bicycles so humble? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 4029431065,
+      "music_style": "pizzicato_sneak"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "15.93 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-16.0 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.8 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 15.933008,
+      "lufs": -16.0,
+      "peak": -3.8
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "15.66 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.2 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 15.66,
+      "lufs": -15.8,
+      "peak": -3.2
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "15.89 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-16.0 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.5 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 1.11 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['boss_nui', 'ploy']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 15.895,
+      "lufs": -16.0,
+      "peak": -3.5
+    }
+  },
+  "code": "6765",
+  "artifact": "clips-2026-12-24-v0",
+  "run_id": "51507533622"
+}
