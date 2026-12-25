@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-25",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-25T11:28:36+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-25-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-25",
+      "slot": 1,
+      "id": "2026-12-25-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "sunset_street",
+      "gag": "accessory_fly",
+      "hook": "This one's a classic.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the circle refuse to argue anymore?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Endless cycle.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It saw absolutely no point.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! It just rolled away.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the circle refuse to argue anymore?",
+        "punch": "It saw absolutely no point.",
+        "double_tap": "WAIT! It just rolled away.",
+        "topic": "Geometry",
+        "source": "gemini",
+        "score": 9.3
+      },
+      "youtube": {
+        "title": "Try not to groan: Why did the circle refuse to argue anymore? #Shorts",
+        "description": "Why did the circle refuse to argue anymore? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the circle refuse to argue anymore? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 3451255368,
+      "music_style": "oompah_march"
+    },
+    {
+      "date": "2026-12-25",
+      "slot": 2,
+      "id": "2026-12-25-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "night_soi",
+      "gag": "spit_take",
+      "hook": "Fresh joke, still hot!",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the banana wear a cozy sweater?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Unbelievable.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It was starting to peel cold.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! A very appealing look.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the banana wear a cozy sweater?",
+        "punch": "It was starting to peel cold.",
+        "double_tap": "WAIT! A very appealing look.",
+        "topic": "Fruit",
+        "source": "gemini",
+        "score": 9.2
+      },
+      "youtube": {
+        "title": "Kit was NOT ready: Why did the banana wear a cozy sweater? #Shorts",
+        "description": "Why did the banana wear a cozy sweater? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the banana wear a cozy sweater? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 3451255369,
+      "music_style": "pizzicato_sneak"
+    },
+    {
+      "date": "2026-12-25",
+      "slot": 3,
+      "id": "2026-12-25-c3",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "boss_nui"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Boss Benny"
+      },
+      "scene": "rooftop",
+      "gag": "collapse",
+      "hook": "Quick one for you...",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "We love doing it right on the dining table.",
+          "face": "talk"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "reaction",
+          "text": "Very intense.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "Jigsaw puzzles require serious surface area.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! One thousand pieces.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "We love doing it right on the dining table.",
+        "punch": "Jigsaw puzzles require serious surface area.",
+        "double_tap": "WAIT! One thousand pieces.",
+        "topic": "Hobbies",
+        "source": "gemini",
+        "score": 7.46
+      },
+      "youtube": {
+        "title": "The groan is real: We love doing it right on the dining table. #Shorts",
+        "description": "We love doing it right on the dining table. Uncle Sonny has the answer. Boss Benny has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "We love doing it right on the dining table. 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 3451255370,
+      "music_style": "lounge_swing"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.73 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-16.0 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.2 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.733333,
+      "lufs": -16.0,
+      "peak": -3.2
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.70 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-16.0 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.5 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.695,
+      "lufs": -16.0,
+      "peak": -3.5
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "18.00 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.6 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['boss_nui', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 18.0,
+      "lufs": -15.9,
+      "peak": -3.6
+    }
+  },
+  "code": "3261",
+  "artifact": "clips-2026-12-25-v0",
+  "run_id": "51723445803"
+}
