@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-26",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-26T11:21:25+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-26-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-26",
+      "slot": 1,
+      "id": "2026-12-26-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "neon_arcade",
+      "gag": "accessory_fly",
+      "hook": "Ready for this?",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the bowl of cereal get promoted?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Milk it dry.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It was outstanding in its bran.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Real flake at work.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the bowl of cereal get promoted?",
+        "punch": "It was outstanding in its bran.",
+        "double_tap": "WAIT! Real flake at work.",
+        "topic": "Cereal",
+        "source": "gemini",
+        "score": 8.5
+      },
+      "youtube": {
+        "title": "The groan is real: Why did the bowl of cereal get promoted? #Shorts",
+        "description": "Why did the bowl of cereal get promoted? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the bowl of cereal get promoted? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 1774457960,
+      "music_style": "lounge_swing"
+    },
+    {
+      "date": "2026-12-26",
+      "slot": 2,
+      "id": "2026-12-26-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "sunset_street",
+      "gag": "collapse",
+      "hook": "Fresh joke, still hot!",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the left sock break up?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Put a foot down.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It lost its sole mate.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Always walked alone.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the left sock break up?",
+        "punch": "It lost its sole mate.",
+        "double_tap": "WAIT! Always walked alone.",
+        "topic": "Socks",
+        "source": "gemini",
+        "score": 8.3
+      },
+      "youtube": {
+        "title": "Wait for the punchline: Why did the left sock break up? #Shorts",
+        "description": "Why did the left sock break up? Uncle Sonny has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the left sock break up? 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 1774457961,
+      "music_style": "oompah_march"
+    },
+    {
+      "date": "2026-12-26",
+      "slot": 3,
+      "id": "2026-12-26-c3",
+      "characters": {
+        "teller": "ploy",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Poppy",
+        "reactor": "Kit"
+      },
+      "scene": "night_soi",
+      "gag": "spit_take",
+      "hook": "This one's a classic.",
+      "lines": [
+        {
+          "speaker": "ploy",
+          "kind": "setup",
+          "text": "We spend hours tangled up in each other.",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Tragic.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "punch",
+          "text": "Fitted sheet laundry day.",
+          "face": "smug"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "double_tap",
+          "text": "WAIT! Nobody wins that fight.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "We spend hours tangled up in each other.",
+        "punch": "Fitted sheet laundry day.",
+        "double_tap": "WAIT! Nobody wins that fight.",
+        "topic": "marriage",
+        "source": "gemini",
+        "score": 7.88
+      },
+      "youtube": {
+        "title": "Wait for the punchline: We spend hours tangled up in each other. #Shorts",
+        "description": "We spend hours tangled up in each other. Poppy has the answer. Kit has regrets.\n\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "We spend hours tangled up in each other. 😏 Wait for it...\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "seed": 1774457962,
+      "music_style": "pizzicato_sneak"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "16.53 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.1 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 16.533333,
+      "lufs": -15.9,
+      "peak": -3.1
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "15.70 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.7 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "20 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 15.696,
+      "lufs": -15.9,
+      "peak": -3.7
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 15-25 s",
+          "ok": true,
+          "detail": "15.47 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.6 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s after typing",
+          "ok": true,
+          "detail": "min hold 0.95 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'ploy']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "hook bubble at t=0"
+        }
+      ],
+      "duration": 15.466016,
+      "lufs": -15.8,
+      "peak": -3.6
+    }
+  },
+  "code": "8644",
+  "artifact": "clips-2026-12-26-v0",
+  "run_id": "51894741892"
+}
