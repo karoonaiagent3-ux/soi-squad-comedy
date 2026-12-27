@@ -1,6 +1,7 @@
 """Joke engine: Gemini (free tier) -> local bank fallback. Scores, filters, picks 3, builds script.json."""
 from __future__ import annotations
 
+import datetime as dt
 import difflib
 import hashlib
 import json
@@ -70,17 +71,77 @@ def hard_filter(j: dict, history: list[dict], taken: list[dict]) -> str | None:
     for h in history + taken:
         if similar(joke, f"{h.get('setup', '')} {h.get('punch', '')}") >= JC["fuzzy_reject"]:
             return "near-duplicate of history"
+    why = reused_recently(setup, punch, history)
+    if why:
+        return why
+    for h in taken:
+        if _overlap(_content(setup), _content(h.get("setup", ""))) >= 0.6:
+            return "same premise as another clip today"
+    return None
+
+
+# ------------------------------------------------------------------ 30-day no-repeat (premise and punch)
+STOP = set("""a an the i im ive id my me you your youre we us our it its is are was were be been to of in on at
+for with and or but so do does did dont didnt why what whats how who where when which that this get got
+because just very really can cant will would could should have has had he she his her they them their there
+call say said tell told one""".split())
+GENERIC_OPENERS = {"why", "what", "whats", "how", "did", "do", "i", "my", "where", "when", "who", "which",
+                   "knock", "a", "the", "ever", "have", "if", "you", "dont", "is", "can"}
+
+
+def _content(s: str) -> set[str]:
+    words = [w[:-1] if w.endswith("s") and len(w) > 3 else w for w in norm(s).split()]
+    return {w for w in words if w not in STOP and len(w) > 2}
+
+
+def _overlap(a: set, b: set) -> float:
+    return len(a & b) / max(1, min(len(a), len(b))) if a and b else 0.0
+
+
+def _recent_days(history: list[dict], days: int) -> list[dict]:
+    if not history:
+        return []
+    last = max(h.get("date", "") for h in history)
+    try:
+        cut = (dt.date.fromisoformat(last) - dt.timedelta(days=days)).isoformat()
+    except ValueError:
+        return history[-days * 3:]
+    return [h for h in history if h.get("date", "") >= cut]
+
+
+def reused_recently(setup: str, punch: str, history: list[dict]) -> str | None:
+    """No premise or punch reused within 30 days (config jokes.no_repeat_days), plus a list of worn-out
+    phrases and templates (config jokes.avoid_phrases) and no repeated non-generic opener (e.g. "We spend...")."""
+    days = int(JC.get("no_repeat_days", 30))
+    recent = _recent_days(history, days)
+    text = norm(f"{setup} {punch}")
+    for pat in JC.get("avoid_phrases", []):
+        if re.search(pat, text):
+            return f"worn-out phrase: {pat}"
+    s_c, p_c = _content(setup), _content(punch)
+    op = norm(setup).split()[:2]
+    for h in recent:
+        hs, hp = h.get("setup", ""), h.get("punch", "")
+        if similar(setup, hs) >= 0.75 or _overlap(s_c, _content(hs)) >= 0.6:
+            return f"premise used in the last {days} days: {hs!r}"
+        if similar(punch, hp) >= 0.8 or (len(p_c) >= 1 and _overlap(p_c, _content(hp)) >= 0.67):
+            return f"punch used in the last {days} days: {hp!r}"
+        hop = norm(hs).split()[:2]
+        if op and op == hop and op[0] not in GENERIC_OPENERS:
+            return f"same opener as a recent joke: {' '.join(op)!r}"
     return None
 
 
 # ------------------------------------------------------------------ LLM
 GEN_PROMPT = """You write original dad jokes for "Soi Squad Comedy", a family-friendly cartoon channel with a GLOBAL audience.
 Write {n} DIFFERENT original dad jokes (puns), English only, understandable with no cultural context.
-Rules: setup <= 12 words, punchline <= 8 words, original wording (not a famous joke copied word-for-word),
+Rules: setup <= 12 words, punchline <= 6 words (short and snappy), original wording (not a famous joke copied
+word-for-word), natural everyday English the way a real person talks (no stiff or textbook phrasing),
 no real people, no brands, no politics, religion, sex, slurs, tragedy, illness or medical topics, nothing mean.
 Each joke must have a different topic. If a second "double-tap" punchline exists (an even worse follow-up pun,
-<= 8 words), include it, else null. Also give a short deadpan reaction (<= 4 words, or "...").
-Avoid these already-used setups: {avoid}
+<= 6 words), include it, else null. Also give a short deadpan reaction (<= 4 words, or "...").
+Do not use these worn-out jokes: "outstanding in his field", "why did X get a promotion", electric blankets.
+Avoid these already-used setups and their premises: {avoid}
 Return ONLY JSON: {{"jokes":[{{"topic":"...","setup":"...","punch":"...","double_tap":null,"reaction":"..."}}]}}"""
 
 SCORE_PROMPT = """Score each dad joke 1-10 on: pun clarity for a global audience, groan-to-laugh ratio, short setup,
@@ -200,8 +261,9 @@ audience. Style: innocent double meaning about dating, marriage, romance or "the
 to be totally innocent (pillows, chores, food, naps). PG only: no explicit sex, no body parts, no nudity, no swearing,
 no cheating, no minors, no bondage or kink references, nothing mean, advertiser-friendly on YouTube and Facebook.
 The SETUP on its own must be fine to read aloud at a family dinner; only the overall idea may wink.
-Write {n} DIFFERENT jokes, English only, setup <= 12 words, punchline <= 8 words, original wording, optional
-"double_tap" follow-up (<= 8 words) else null, and a deadpan reaction (<= 4 words, or "...").
+Write {n} DIFFERENT jokes, English only, setup <= 12 words, punchline <= 6 words, natural everyday wording,
+original, optional "double_tap" follow-up (<= 6 words) else null, and a deadpan reaction (<= 4 words, or "...").
+Vary the openings: do not start with "We spend".
 Avoid these already-used setups: {avoid}
 Return ONLY JSON: {{"jokes":[{{"topic":"...","setup":"...","punch":"...","double_tap":null,"reaction":"..."}}]}}"""
 
@@ -211,6 +273,14 @@ def cheeky_day(date: str) -> bool:
     ck = JC.get("cheeky", {})
     if not ck.get("enabled"):
         return False
+    if "per_week" in ck:
+        # 1-2 days per ISO week (Mon-Sun), picked deterministically per week
+        d = dt.date.fromisoformat(date)
+        y, w, wd = d.isocalendar()
+        r = random.Random(f"cheeky-week:{y}-{w}")
+        lo, hi = ck["per_week"]
+        days = r.sample(range(1, 8), r.randint(int(lo), int(hi)))
+        return wd in days
     h = int(hashlib.sha256(f"cheeky:{date}".encode()).hexdigest()[:8], 16) / 0xFFFFFFFF
     return h < float(ck.get("day_share", 0.5))
 
@@ -342,14 +412,18 @@ def build_scripts(date: str, jokes: list[dict], slots: list[int] | None = None,
     recent_scenes = _recent(history, "scene", 9)
     scenes = sorted(SCENES, key=lambda s: (recent_scenes[::-1].index(s) * -1 if s in recent_scenes else -99,
                                            rng.random()))
-    # pairing: default for most clips, rotated pairing for at most 1 clip in 3
-    rot = CONFIG["pairings"]["rotation"]
-    day_n = int(date.replace("-", "")) % 997
-    alt_pair = rot[day_n % len(rot)]
+    # pairing: every second clip (counted across days) gets a rotated pair, least recently used first,
+    # so Poppy and Benny show up as often as the regulars
+    rot = [tuple(x) for x in CONFIG["pairings"]["rotation"]]
+    day_ord = dt.date.fromisoformat(date).toordinal()
+    recent_pairs = [tuple(h.get("pair") or ()) for h in history[-30:]]
+    rot_queue = sorted(rot, key=lambda pr: (recent_pairs.count(pr), -(("ploy" in pr) + ("boss_nui" in pr)),
+                                             rng.random()))
     recent_gags = _recent(history, "gag", 6)
     scripts = []
     for k, (slot, j) in enumerate(zip(slots, jokes)):
-        pair = alt_pair if slot == 3 else CONFIG["pairings"]["default"]
+        rotate = (day_ord * len(slots) + k) % 2 == 1
+        pair = rot_queue.pop(0) if rotate and rot_queue else CONFIG["pairings"]["default"]
         teller, reactor = pair
         gags = [g for g in GAGS_BY_REACTOR[reactor]]
         today_gags = [x["gag"] for x in scripts]
@@ -357,11 +431,11 @@ def build_scripts(date: str, jokes: list[dict], slots: list[int] | None = None,
         gag = gags[0]
         recent_gags.append(gag)
         scene = scenes[k % len(scenes)]
-        dt = (j.get("double_tap") or "").strip() or None
-        if dt and len(dt.split()) > JC["max_punch_words"] + 1:
-            dt = None  # too long for a snappy double-tap
-        if dt and not dt.upper().startswith("WAIT"):
-            dt = "WAIT! " + dt
+        dtap = (j.get("double_tap") or "").strip() or None
+        if dtap and len(dtap.split()) > JC["max_punch_words"] + 1:
+            dtap = None  # too long for a snappy double-tap
+        if dtap and not dtap.upper().startswith("WAIT"):
+            dtap = "WAIT! " + dtap
         reaction = (j.get("reaction") or "...").strip() or "..."
         if len(reaction.split()) > 4:
             reaction = "..."
@@ -370,16 +444,17 @@ def build_scripts(date: str, jokes: list[dict], slots: list[int] | None = None,
             {"speaker": reactor, "kind": "reaction", "text": reaction, "face": "deadpan"},
             {"speaker": teller, "kind": "punch", "text": j["punch"].strip(), "face": "smug"},
         ]
-        if dt:
-            lines.append({"speaker": teller, "kind": "double_tap", "text": dt, "face": "shout"})
+        if dtap:
+            lines.append({"speaker": teller, "kind": "double_tap", "text": dtap, "face": "shout"})
         tname, rname = display_name(teller), display_name(reactor)
-        hook = rng.choice(TITLE_HOOKS)
+        hook = rng.choice(TITLE_HOOKS).replace("Kit", rname)
         setup_short = j["setup"].strip()
         title = f"{hook}: {setup_short} #Shorts"
         if len(title) > 100:
             title = f"{setup_short[:88]} #Shorts"
         tags = CONFIG["hashtags"][:4]
         desc = (f"{setup_short} {tname} has the answer. {rname} has regrets.\n\n"
+                f"Send this to a friend who loves a bad joke 😄\n"
                 f"A brand-new dad joke from the Soi Squad every day.\n"
                 f"Original animation and original music. Voices are synthetic (text-to-speech).\n\n"
                 + " ".join(tags))
@@ -389,11 +464,14 @@ def build_scripts(date: str, jokes: list[dict], slots: list[int] | None = None,
             "names": {"teller": tname, "reactor": rname},
             "scene": scene, "gag": gag, "hook": rng.choice(HOOKS),
             "lines": lines,
-            "joke": {"setup": j["setup"].strip(), "punch": j["punch"].strip(), "double_tap": dt,
+            "joke": {"setup": j["setup"].strip(), "punch": j["punch"].strip(), "double_tap": dtap,
                      "topic": j.get("topic", ""), "source": j.get("source", ""), "score": j.get("score")},
             "youtube": {"title": title, "description": desc,
                         "tags": ["dad jokes", "puns", "comedy", "cartoon", "soi squad"]},
-            "facebook": {"caption": f"{setup_short} 😏 Wait for it...\n\n" + " ".join(tags)},
+            "facebook": {"caption": f"{setup_short} 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n"
+                         + " ".join(tags)},
+            "comment": f"Be honest, did you guess it before {tname} said it? 😏 "
+                       f"Reply with your own punchline for: \"{setup_short}\"",
             "seed": seed + slot,
         })
     return scripts

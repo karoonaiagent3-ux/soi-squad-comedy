@@ -43,7 +43,9 @@ def check_system_token() -> str:
         problems.append(f"missing permissions: {', '.join(missing)}")
     if problems:
         raise RuntimeError("; ".join(problems))
-    return f"valid, never expires, type={d.get('type')}"
+    extra = "" if "pages_manage_engagement" in d.get("scopes", []) else \
+        " (note: no pages_manage_engagement, so the Page can't post its first comment on reels)"
+    return f"valid, never expires, type={d.get('type')}{extra}"
 
 
 def page_id() -> str:
@@ -120,3 +122,14 @@ def reel_insights(ptok: str, vid: str) -> dict:
         return {m["name"]: m["values"][0]["value"] for m in js.get("data", []) if m.get("values")}
     except Exception as e:  # noqa: BLE001
         return {"error": str(e)[:120]}
+
+
+def comment(ptok: str, vid: str, text: str) -> str:
+    """First comment by the Page on its reel (needs pages_manage_engagement on the token). The Graph API
+    cannot pin comments, so it is a plain Page comment."""
+    r = requests.post(f"{G}/{vid}/comments", data={"message": text, "access_token": ptok}, timeout=60)
+    js = r.json() if r.headers.get("content-type", "").startswith(("application/json", "text/javascript")) else {}
+    if r.status_code != 200 or "id" not in js:
+        err = (js.get("error") or {}).get("message", r.text[:150])
+        raise RuntimeError(f"Facebook comment failed: HTTP {r.status_code} {err}")
+    return js["id"]

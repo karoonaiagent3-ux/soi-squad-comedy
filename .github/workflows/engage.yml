@@ -1,0 +1,32 @@
+name: engage
+# After each clip goes live (18:35 / 18:58 / 19:21 Bangkok), the Page and the channel post a
+# guess-the-punch first comment. Later runs retry anything that was not live yet. Never emails.
+on:
+  schedule:
+    - cron: "45 11 * * *"   # 18:45 BKK
+    - cron: "8 12 * * *"    # 19:08 BKK
+    - cron: "31 12 * * *"   # 19:31 BKK
+    - cron: "30 13 * * *"   # 20:30 BKK (catch-up)
+    - cron: "15 15 * * *"   # 22:15 BKK (late rescue runs)
+  workflow_dispatch:
+    inputs:
+      date: { description: "YYYY-MM-DD (Bangkok)", default: "" }
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  engage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SSC_DATE: ${{ inputs.date }}
+      MAKE_YT_WEBHOOK: ${{ secrets.MAKE_YT_WEBHOOK }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_SYSTEM_USER_TOKEN: ${{ secrets.FB_SYSTEM_USER_TOKEN }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: python -m pipeline.cli engage

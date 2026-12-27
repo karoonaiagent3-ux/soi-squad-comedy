@@ -29,9 +29,9 @@ OX, OY = (WW - W) // 2, (WH - H) // 2
 SAFE = (V["safe_side"], V["safe_top"], W - V["safe_side"], H - V["safe_bottom"])
 FONT_UI = str(ROOT / "assets/fonts/Fredoka-VF.ttf")
 FONT_STAMP = str(ROOT / "assets/fonts/LuckiestGuy-Regular.ttf")
-CHAR_H = 1300
-HEAD_Y = 1250           # screen y of head centres
-XPOS = {"teller": 300, "reactor": 790}
+CHAR_H = 1690           # 30% bigger than the first format (1300)
+HEAD_Y = 1110           # screen y of head centres (raised so the characters fill the frame)
+XPOS = {"teller": 285, "reactor": 805}
 INK = (20, 20, 31)
 
 
@@ -94,68 +94,84 @@ class Beat:
     extra: dict = field(default_factory=dict)
 
 
-def build_timeline(script, speed_mul=1.0, pad=0.0):
-    rng = random.Random(script["seed"])
+def build_timeline(script, speed_mul=1.0, pad=0.0, with_double_tap=True):
+    """Fast format (test week 28 Dec): the whole setup is on screen from frame 1 (no hook, no typing),
+    a short silent beat, then the punch lands by ~5 s with a camera punch-in; total 10-12 s."""
     roles = script["characters"]
     beats: list[Beat] = []
     t = 0.0
-    hook = Beat("hook", 0.0, 1.0, "teller", script.get("title_hook") or script["hook"], 84)
-    beats.append(hook)
-    t = 1.0
     min_hold = V["min_hold_s"]
+    punch_by = float(V.get("punch_by_s", 5.0))
     for ln in script["lines"]:
+        if ln["kind"] == "double_tap" and not with_double_tap:
+            continue
         role = "teller" if ln["speaker"] == roles["teller"] else "reactor"
         vc = voice_for(ln["speaker"])
         if ln["kind"] == "reaction" and ln["text"].strip(". ") == "":
-            # silent deadpan beat: "..." + crickets, music cut, slow push-in
-            b = Beat("reaction", t, t + 0.35 + 1.25 + pad * .3, role, "...", 88)
-            b.type_t0, b.type_t1 = t + 0.1, t + 0.45
+            # silent deadpan beat: "..." + crickets, music cut, slow push-in; shorter when the setup ran long
+            dur = min(0.9, max(0.5, punch_by - 0.2 - t)) + pad * .15
+            b = Beat("reaction", t, t + dur, role, "...", 88)
+            b.type_t0 = b.type_t1 = t
             b.extra["silent"] = True
             beats.append(b)
             t = b.t1
             continue
         chunks, size = fit_chunks(ln["text"], maxw=740 if ln["kind"] == "double_tap" else 820)
-        for ci, chunk in enumerate(chunks):
+        if ln["kind"] == "setup":
+            chunks = [ln["text"]]          # one bubble, shown whole from the first frame
+            size = fit_chunks(ln["text"], sizes=(92, 86, 80, 76, 72, 68))[1]
+        for chunk in chunks:
             sp = vc["speed"] * speed_mul * (1.06 if ln["kind"] == "double_tap" else 1.0)
             y = A.speak(chunk, vc["id"], sp)
             dur = len(y) / A.SR
-            lead = 0.12
-            type_t0 = t + lead
-            type_t1 = type_t0 + max(0.35, dur * 0.85)
-            hold = max(min_hold, dur + lead - (type_t1 - t)) + 0.15 + pad * 0.25
+            lead = 0.0 if (ln["kind"] == "setup" and t == 0.0) else 0.06
+            shown = t                       # text appears in full at once (no typewriter)
+            hold = max(min_hold, dur + lead) + 0.12 + pad * 0.25
             if ln["kind"] == "punch":
-                hold += 0.35
-            b = Beat(ln["kind"], t, type_t1 + hold, role, chunk, size)
-            b.type_t0, b.type_t1 = type_t0, type_t1
+                hold = max(min_hold + 0.3, dur + lead + 0.55) + pad * 0.3
+            b = Beat(ln["kind"], t, t + hold, role, chunk, size)
+            b.type_t0 = b.type_t1 = shown
             b.voice, b.voice_t0 = y, t + lead
             b.env = A.envelope_per_frame(y, FPS)
             beats.append(b)
-            t = b.t1 + 0.08
-    gag = Beat("gag", t, t + 2.0 + pad * .4)
+            t = b.t1 + 0.04
+    gag = Beat("gag", t, t + 1.6 + pad * .3)
     gag.extra["kind"] = script["gag"]
     beats.append(gag)
     t = gag.t1
-    end = Beat("end", t, t + 2.2 + pad * .3)
+    end = Beat("end", t, t + 1.9 + pad * .15)
     beats.append(end)
     return beats, end.t1
 
 
+def punch_time(beats) -> float:
+    return next((b.t0 for b in beats if b.kind == "punch"), 99.0)
+
+
 def plan(script):
-    """Retime until 15-25 s (ffprobe re-checks the file afterwards)."""
-    lo, hi = V["min_seconds"], V["max_seconds"]
-    beats, total = build_timeline(script)
-    if total < lo:
-        pad = (lo + 0.6 - total) / 1.25
-        beats, total = build_timeline(script, pad=pad)
-    tries = 0
-    sp = 1.0
-    while total > hi and tries < 3:
-        sp *= 1.1
-        beats, total = build_timeline(script, speed_mul=sp)
-        tries += 1
-    if not (lo <= total <= hi):
-        raise ValueError(f"cannot fit clip into {lo}-{hi}s (got {total:.1f}s)")
-    return beats, total
+    """Retime into the target length (10-12 s) with the punch landing by punch_by_s (ffprobe re-checks later)."""
+    lo, hi = V.get("target_min_s", V["min_seconds"]), V.get("target_max_s", V["max_seconds"])
+    punch_by = float(V.get("punch_by_s", 5.0))
+    best = None
+    for with_dt in (True, False):
+        if with_dt and not any(ln["kind"] == "double_tap" for ln in script["lines"]):
+            continue
+        sp = 1.0
+        beats, total = build_timeline(script, with_double_tap=with_dt)
+        tries = 0
+        while (total > hi or punch_time(beats) > punch_by) and tries < 4:
+            sp *= 1.07
+            beats, total = build_timeline(script, speed_mul=sp, with_double_tap=with_dt)
+            tries += 1
+        if total < lo:
+            pad = (lo + 0.3 - total) / 1.0
+            beats, total = build_timeline(script, speed_mul=sp, pad=pad, with_double_tap=with_dt)
+        if lo <= total <= hi and punch_time(beats) <= punch_by:
+            return beats, total
+        best = (beats, total)
+    beats, total = best
+    raise ValueError(f"cannot fit clip into {lo}-{hi}s with the punch by {punch_by}s "
+                     f"(got {total:.1f}s, punch at {punch_time(beats):.1f}s)")
 
 
 # ------------------------------------------------------------------ drawing helpers
@@ -216,6 +232,41 @@ def bubble(text_shown, full_text, size, tail_to, kind="normal", box_top=260, cen
     return layer, tb, (x0, y0, x0 + bw, y0 + bh)
 
 
+def punch_text(text, u):
+    """The punch line, big and centred in the upper middle of the frame, popping in."""
+    for size in (132, 124, 116, 108, 100, 92):
+        f = font(size)
+        lines = wrap(text, f, 900)
+        if len(lines) <= 2 and all(f.getlength(l) <= 900 for l in lines):
+            break
+    lh = int(size * 1.12)
+    block_h = lh * len(lines)
+    cy = 440
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    tw_max = max(f.getlength(l) for l in lines)
+    # dark card behind the text so it reads over the characters while the camera punches in
+    d.rounded_rectangle([(W - tw_max) / 2 - 40, cy - block_h / 2 - 28, (W + tw_max) / 2 + 40, cy + block_h / 2 + 28],
+                        radius=40, fill=(20, 20, 31, 205))
+    tb = None
+    for i, l in enumerate(lines):
+        tw = f.getlength(l)
+        lx, ly = (W - tw) / 2, cy - block_h / 2 + i * lh
+        d.text((lx, ly), l, font=f, fill=(255, 221, 64), stroke_width=10, stroke_fill=INK)
+        bb = (int(lx) - 10, int(ly) - 10, int(lx + tw) + 10, int(ly + lh) + 10)
+        tb = bb if tb is None else (min(tb[0], bb[0]), min(tb[1], bb[1]), max(tb[2], bb[2]), max(tb[3], bb[3]))
+    sc = ease_out_back(u / 0.25) if u < 0.25 else 1.0
+    if sc < 0.999:
+        # scale about the text centre
+        sc = max(0.05, sc)
+        box = (0, int(cy - block_h), W, int(cy + block_h))
+        crop = layer.crop(box)
+        crop = crop.resize((max(1, int(crop.width * sc)), max(1, int(crop.height * sc))), Image.BICUBIC)
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        layer.paste(crop, ((W - crop.width) // 2, int(cy - crop.height / 2)), crop)
+    return layer, tb
+
+
 def stamp(text, size, angle, alpha=255):
     f = stamp_font(size)
     tw = int(f.getlength(text)) + 40
@@ -264,7 +315,7 @@ def render_clip(script: dict, out_dir: Path) -> dict:
             put(sfx, A.sfx_crickets(rng, b.t1 - b.t0 - 0.1), b.t0 + 0.05)
             put(silent_mask, np.ones(int((b.t1 - b.t0) * A.SR), np.float32), b.t0)
         if b.kind == "punch":
-            put(sfx, A.sfx_ding(), b.type_t1, 0.7)
+            put(sfx, A.sfx_ding(), b.voice_t0 + len(b.voice) / A.SR, 0.7)
         if b.kind == "double_tap":
             put(sfx, A.sfx_whoosh(rng), b.t0, 0.9)
         if b.kind == "gag":
@@ -342,9 +393,10 @@ def render_clip(script: dict, out_dir: Path) -> dict:
                 faces[b.speaker] = "smug"
             if b.kind == "double_tap":
                 offs[b.speaker][1] = -10 * abs(math.sin(t * 14))
-        if b.kind == "punch" and t > b.type_t1:
+        if b.kind == "punch" and t > b.voice_t0 + len(b.voice) / A.SR:
+            said = b.voice_t0 + len(b.voice) / A.SR
             faces["teller"] = "smug"
-            faces["reactor"] = "shock" if t > b.type_t1 + 0.3 else "deadpan"
+            faces["reactor"] = "shock" if t > said + 0.2 else "deadpan"
         if b.kind == "reaction":
             faces["teller"] = "neutral"
         if b.kind == "double_tap":
@@ -358,7 +410,7 @@ def render_clip(script: dict, out_dir: Path) -> dict:
             if gag_kind == "collapse":
                 faces["reactor"] = "dizzy"
                 p = min(1, u / 0.5)
-                offs["reactor"] = [90 * p, 520 * p * p, -70 * p]
+                offs["reactor"] = [110 * p, 680 * p * p, -70 * p]
             elif gag_kind == "accessory_fly":
                 faces["reactor"] = "shock"
                 key = KIT_SPEC["characters"][roles["reactor"]]["accessory"]["key"]
@@ -380,7 +432,7 @@ def render_clip(script: dict, out_dir: Path) -> dict:
             if b.kind == "end":
                 # during the end card the characters keep their last gag pose
                 if script["gag"] == "collapse" and role == "reactor":
-                    dx, dy, rot = 90, 520, -70
+                    dx, dy, rot = 110, 680, -70
             if rot:
                 spr = spr.rotate(rot, expand=True, resample=Image.BICUBIC, center=None)
             cx = OX + XPOS[role] + dx
@@ -391,7 +443,7 @@ def render_clip(script: dict, out_dir: Path) -> dict:
             prop = render_prop(KIT_SPEC["characters"][roles["reactor"]]["accessory"]["prop"], CHAR_H)
             prop = prop.rotate(u * 540, expand=True, resample=Image.BICUBIC)
             px = OX + XPOS["reactor"] + 260 * u
-            py = OY + HEAD_Y - 260 - 900 * u + 700 * u * u
+            py = OY + HEAD_Y - 340 - 900 * u + 700 * u * u
             world.paste(prop, (int(px - prop.width / 2), int(py - prop.height / 2)), prop)
         if gag_kind == "spit_take":
             u = t - b.t0
@@ -413,10 +465,12 @@ def render_clip(script: dict, out_dir: Path) -> dict:
             cx += (XPOS["reactor"] - W / 2) * 0.5 * p
             cy += 220 * p
         elif b.kind == "punch":
-            p = min(1, max(0, (t - b.type_t1) / 0.15))
-            z = 1.0 + 0.12 * p
-            cx += (XPOS["teller"] - W / 2) * 0.4 * p
-            cy += 180 * p
+            # snap punch-in on the teller as the punch lands, with a small overshoot
+            u = t - b.t0
+            p = ease_out_back(u / 0.22)
+            z = 1.0 + 0.22 * p
+            cx += (XPOS["teller"] - W / 2) * 0.55 * min(1, p)
+            cy += 120 * min(1, p)
         elif b.kind == "gag":
             u = t - b.t0
             if u < 0.45:
@@ -429,8 +483,8 @@ def render_clip(script: dict, out_dir: Path) -> dict:
         if frame.size != (W, H):
             frame = frame.resize((W, H), Image.BILINEAR)
         # fade-in of the background only (frame 0 must already show a face + bubble)
-        if t < 0.4:
-            k = 0.6 + 0.4 * (t / 0.4)
+        if t < 0.3:
+            k = 0.85 + 0.15 * (t / 0.3)
             frame = Image.eval(frame, lambda v, k=k: int(v * k))
         frame = frame.convert("RGBA")
         # ---------- screen-space overlays
@@ -439,11 +493,11 @@ def render_clip(script: dict, out_dir: Path) -> dict:
             if box:
                 qa["text_boxes"].append(box)
 
-        head_top = {r: (XPOS[r], HEAD_Y - 250) for r in ("teller", "reactor")}
-        if b.kind == "hook":
-            layer, tb, _ = bubble(b.text, b.text, b.size, head_top["teller"], center_x=XPOS["teller"] + 120)
+        head_top = {r: (XPOS[r], HEAD_Y - 330) for r in ("teller", "reactor")}
+        if b.kind == "punch":
+            layer, tb = punch_text(b.text, t - b.t0)
             overlay(layer, tb)
-        if b.kind in ("setup", "reaction", "punch", "double_tap"):
+        if b.kind in ("setup", "reaction", "double_tap"):
             if b.kind == "reaction":
                 pb = prev_teller_bubble(t)
                 if pb:
@@ -455,8 +509,7 @@ def render_clip(script: dict, out_dir: Path) -> dict:
             else:
                 top2 = 260
             if t >= b.type_t0:
-                p = min(1, (t - b.type_t0) / max(0.01, b.type_t1 - b.type_t0))
-                shown = b.text[: int(round(len(b.text) * p))]
+                shown = b.text            # whole line at once (no typewriter)
                 kind = "shout" if b.kind == "double_tap" else "normal"
                 cxb = XPOS[b.speaker] + (140 if b.speaker == "teller" else -140)
                 layer, tb, _ = bubble(shown, b.text, b.size, head_top[b.speaker], kind, top2, center_x=cxb)
@@ -488,13 +541,13 @@ def render_clip(script: dict, out_dir: Path) -> dict:
                 txt = CONFIG["brand"]["end_card_text"]
                 tl = Image.new("RGBA", (W, H), (0, 0, 0, 0))
                 dd = ImageDraw.Draw(tl)
-                tw = end_font.getlength(txt)
-                if tw > 900:
-                    pass
-                dd.text(((W - tw) / 2, 1250), txt, font=end_font, fill=(198, 255, 61), stroke_width=6,
-                        stroke_fill=INK)
+                for li, ln_ in enumerate(wrap(txt, end_font, 900)[:3]):
+                    tw = end_font.getlength(ln_)
+                    ly = 1230 + li * 92
+                    dd.text(((W - tw) / 2, ly), ln_, font=end_font, fill=(198, 255, 61), stroke_width=6,
+                            stroke_fill=INK)
+                    qa["text_boxes"].append((int((W - tw) / 2), ly, int((W + tw) / 2), ly + 90))
                 frame.alpha_composite(tl)
-                qa["text_boxes"].append((int((W - tw) / 2), 1250, int((W + tw) / 2), 1250 + 90))
         # watermark (small, top-left corner, below the platform header zone)
         wm = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(wm).text((SAFE[0] + 6, SAFE[1] + 4), CONFIG["brand"]["handle"], font=wm_font,
@@ -514,6 +567,7 @@ def render_clip(script: dict, out_dir: Path) -> dict:
     qa["kit_log"] = sorted({(r["character"], r["face"], r["spec_version"]) for r in rig.RENDER_LOG})
     qa["kit_spec_version"] = SPEC_VERSION
     qa["planned_seconds"] = round(total, 3)
+    qa["punch_at"] = round(punch_time(beats), 3)
     qa["music_style"] = style
     qa["characters_expected"] = [roles["teller"], roles["reactor"]]
     (out_dir / f"{script['id']}.qa.json").write_text(json.dumps(qa, indent=1, default=list))

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 from pathlib import Path
 
 import requests
@@ -154,3 +155,20 @@ def upload_via_make(mp4: Path, script: dict, publish_at: dt.datetime, workdir: P
         raise RuntimeError(f"Make upload {vid} not scheduled as asked: {j}")
     log(f"youtube (via Make) uploaded {vid} scheduled {when} ({small.stat().st_size/1e6:.1f} MB sent)")
     return vid
+
+
+def comment_via_make(video_id: str, text: str) -> str:
+    """First comment from the channel (guess-the-punch question). The YouTube API has no way to pin a
+    comment, so it is a plain comment by the channel. Goes through the same Make scenario (comment route)."""
+    hook = env("MAKE_YT_WEBHOOK")
+    if not hook:
+        raise RuntimeError("MAKE_YT_WEBHOOK secret is not set")
+    body = json.dumps({"snippet": {"videoId": video_id,
+                                   "topLevelComment": {"snippet": {"textOriginal": text[:900]}}}})
+    r = requests.post(hook, timeout=90, data={"action": "comment", "body": body})
+    if r.status_code != 200 or not r.headers.get("content-type", "").startswith("application/json"):
+        raise RuntimeError(f"Make webhook HTTP {r.status_code}: {r.text[:120]}")
+    j = r.json()
+    if not j.get("comment_id") or str(j.get("comment_status")) not in ("200", "201"):
+        raise RuntimeError(f"YouTube comment not posted (video may not be public yet): {j}")
+    return j["comment_id"]

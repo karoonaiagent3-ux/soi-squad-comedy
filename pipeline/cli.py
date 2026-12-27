@@ -127,7 +127,7 @@ def _render_set(date, slots, exclude, salt=""):
             try:
                 r = render.render_clip(s, OUT)
                 g = qa.run_gates(r["mp4"], r["qa"], SPEC_VERSION)
-            except ValueError as e:  # could not retime into 15-25 s
+            except ValueError as e:  # could not retime into the target length
                 log(f"clip {s['slot']} rejected: {e}")
                 exclude.append(s["joke"])
                 still.append(s["slot"])
@@ -430,6 +430,7 @@ def cmd_publish(a):
                     _save(st, f"state: {date} facebook clip {n}")
                 except Exception as e:  # noqa: BLE001
                     errors.append(f"Facebook clip {n}: {e}")
+            st.setdefault("scheduled_at", {})[str(n)] = when.isoformat()
             yt, fb = st["posts"]["youtube"].get(str(n)), st["posts"]["facebook"].get(str(n))
             yt_txt = ("https://youtu.be/" + yt) if yt else ("❌" if yt_mode in ("auto", "make") else f"({yt_mode}: not uploaded by the bot)")
             lines.append(f"Clip {n} at {when:%H:%M}: YouTube {yt_txt} · "
@@ -541,6 +542,50 @@ def cmd_rescue(a):
     cmd_publish(a)
 
 
+def cmd_engage(a):
+    """After each clip goes live: the Page / channel posts a guess-the-punch first comment (once per clip).
+    Neither API can pin a comment. Failures are logged and retried by the next run; they never email."""
+    from . import facebook, youtube
+    mask_secrets_in_actions()
+    date = a.date or today()
+    st = _load(date)
+    if dry_run() or not st.get("posts"):
+        return log(f"{date}: nothing to comment on")
+    if not CONFIG.get("engage", {}).get("first_comment", True):
+        return log("first comments are off (config engage.first_comment)")
+    done = st.setdefault("comments", {"youtube": {}, "facebook": {}})
+    todo = []
+    for s in st.get("scripts", []):
+        n = str(s["slot"])
+        when = st.get("scheduled_at", {}).get(n)
+        when = dt.datetime.fromisoformat(when) if when else at_local(date, ST["publish_times"][s["slot"] - 1])
+        if now() < when + dt.timedelta(minutes=3):
+            continue
+        text = s.get("comment") or (f"Be honest, did you guess it? 😏 Reply with your own punchline for: "
+                                    f"\"{s['joke']['setup']}\"")
+        for plat in ("facebook", "youtube"):
+            vid = st["posts"].get(plat, {}).get(n)
+            if vid and n not in done[plat]:
+                todo.append((plat, n, vid, text))
+    if not todo:
+        return log(f"{date}: no comments due")
+    ptok = facebook.page_token() if any(t[0] == "facebook" for t in todo) else None
+    changed, fails = False, []
+    for plat, n, vid, text in todo:
+        try:
+            cid = facebook.comment(ptok, vid, text) if plat == "facebook" else youtube.comment_via_make(vid, text)
+            done[plat][n] = cid
+            changed = True
+            log(f"clip {n}: {plat} first comment posted")
+        except Exception as e:  # noqa: BLE001
+            fails.append(f"{plat} clip {n}: {e}")
+            log(f"clip {n}: {plat} comment not posted yet: {e}")
+    if changed:
+        _save(st, f"state: {date} first comments")
+    if fails:
+        event(st, "comment attempts failed", errors=fails)
+
+
 def cmd_cleanup(a):
     cleanup(a.date or today())
 
@@ -636,7 +681,7 @@ def main():
     ap = argparse.ArgumentParser(prog="pipeline")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("healthcheck", "produce-render", "produce-email", "poll", "publish", "cleanup", "weekly",
-                 "render-test", "check-replies", "rescue"):
+                 "render-test", "check-replies", "rescue", "engage"):
         p = sub.add_parser(name)
         p.add_argument("--date", default="")
         p.add_argument("--redo", default="")
@@ -647,7 +692,7 @@ def main():
     {"healthcheck": cmd_healthcheck, "produce-render": cmd_produce_render, "produce-email": cmd_produce_email,
      "poll": cmd_poll, "publish": cmd_publish, "cleanup": cmd_cleanup, "weekly": cmd_weekly,
      "render-test": cmd_render_test, "check-replies": cmd_check_replies,
-     "rescue": cmd_rescue}[a.cmd](a)
+     "rescue": cmd_rescue, "engage": cmd_engage}[a.cmd](a)
 
 
 if __name__ == "__main__":

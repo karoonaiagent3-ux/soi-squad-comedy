@@ -38,7 +38,10 @@ def run_gates(mp4: str, qa: dict, kit_version: str) -> dict:
     dur = float(p["format"]["duration"])
     vs = next(s for s in p["streams"] if s["codec_type"] == "video")
     au = next((s for s in p["streams"] if s["codec_type"] == "audio"), None)
-    check("duration 15-25 s", V["min_seconds"] <= dur <= V["max_seconds"], f"{dur:.2f} s")
+    check(f"duration {V['min_seconds']}-{V['max_seconds']} s", V["min_seconds"] <= dur <= V["max_seconds"], f"{dur:.2f} s")
+    pa = qa.get("punch_at")
+    if pa is not None:
+        check(f"punch lands by {V.get('punch_by_s', 5.0)} s", pa <= float(V.get("punch_by_s", 5.0)) + 0.01, f"punch at {pa:.2f} s")
     check("resolution 1080x1920", (vs["width"], vs["height"]) == (V["width"], V["height"]),
           f"{vs['width']}x{vs['height']}")
     num, den = map(int, vs["r_frame_rate"].split("/"))
@@ -55,13 +58,13 @@ def run_gates(mp4: str, qa: dict, kit_version: str) -> dict:
     check("text inside safe zones", not bad, f"{len(qa['text_boxes'])} boxes, {len(bad)} outside" +
           (f": {bad[:3]}" if bad else ""))
     short = [ln for ln in qa["lines"] if ln["hold"] < V["min_hold_s"]]
-    check("each line held >= 0.8 s after typing", not short,
+    check("each line held >= 0.8 s", not short,
           f"min hold {min(ln['hold'] for ln in qa['lines']):.2f} s" if qa["lines"] else "no lines")
     kit_ok = all(v == kit_version for (_, _, v) in qa["kit_log"])
     chars = {c for (c, _, _) in qa["kit_log"]}
     check("characters rendered from kit", kit_ok and set(qa["characters_expected"]) <= chars,
           f"kit v{kit_version}, {sorted(chars)}")
-    check("first frame = face + bubble", qa.get("first_frame", {}).get("has_bubble"), "hook bubble at t=0")
+    check("first frame = face + bubble", qa.get("first_frame", {}).get("has_bubble"), "setup bubble at t=0")
     return {"ok": all(c["ok"] for c in checks), "checks": checks, "duration": dur, "lufs": i, "peak": pk}
 
 

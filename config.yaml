@@ -15,14 +15,17 @@ brand:
   name: Soi Squad Comedy
   handle: "@SoiSquadComedy"
   logo: assets/brand/logo.png
-  end_card_text: "Follow for daily dad jokes"
+  end_card_text: "Send this to a friend who loves a bad joke!"
 
 video:
   width: 1080
   height: 1920
   fps: 30
-  min_seconds: 15
-  max_seconds: 25
+  min_seconds: 9         # QA gate (ffprobe)
+  target_min_s: 10      # renderer aims for 10-12 s
+  target_max_s: 12
+  punch_by_s: 5.0       # the punch line starts by 5 s
+  max_seconds: 13
   preview_max_mb: 7
   safe_top: 220       # keep key text out of the top 220 px
   safe_bottom: 380    # ...and the bottom 380 px
@@ -38,7 +41,7 @@ audio:
 
 pairings:
   default: [somchai, kit]          # Uncle Sonny tells, Kit reacts
-  rotation:                        # used for at most 1 clip in 3
+  rotation:                        # every second clip, least recently used pair first
     - [ploy, kit]
     - [boss_nui, kit]
     - [somchai, ploy]
@@ -50,12 +53,16 @@ jokes:
   candidates: 12
   pick: 3
   max_setup_words: 12
-  max_punch_words: 8
+  max_punch_words: 6
   fuzzy_reject: 0.8
   cheeky:                 # light, PG double-meaning jokes (innocent punchline), never crude
     enabled: true
-    day_share: 0.5         # about every other day...
-                           # ...and then only the evening slot (19:21): ~1 clip in 6 overall
+    per_week: [1, 2]       # 1-2 days a week (picked per ISO week), and then only the evening slot (19:21)
+  no_repeat_days: 30       # no premise or punch reused within 30 days (checked against data/history.jsonl)
+  avoid_phrases:           # worn-out jokes/templates (regex on the normalized setup + punch)
+    - "outstanding in (his|her|their) field"
+    - "\\bget an? promotion\\b"
+    - "electric blanket"
   gemini_model: gemini-flash-latest      # alias; if a name is retired the newest listed Flash model is used
   gemini_fallback_models: [gemini-flash-lite-latest]
 
