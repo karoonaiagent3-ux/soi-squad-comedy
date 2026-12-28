@@ -6,6 +6,13 @@ import random
 
 from PIL import Image, ImageDraw, ImageFilter
 
+from soi_squad import KIT_SPEC
+
+from . import scenes_paper
+
+# backgrounds follow the character style: paper characters get paper-craft scenes
+PAPER = KIT_SPEC.get("style") == "paper"
+
 
 def _grad(w, h, top, bottom):
     img = Image.new("RGB", (w, h), top)
@@ -44,7 +51,10 @@ class Scene:
         self.w, self.h = w, h
         self.rng = random.Random(seed)
         self.lights: list[tuple] = []  # (x, y, r, color, phase, speed)
-        getattr(self, f"_build_{name}")()
+        if PAPER and name in scenes_paper.BUILDERS:
+            scenes_paper.BUILDERS[name](self)
+        else:
+            getattr(self, f"_build_{name}")()
 
     # -------------------------------------------------------------- builders
     def _string_lights(self, y0, sag, cols, n=22):
@@ -137,6 +147,16 @@ class Scene:
         img = self.base.copy()
         if not self.lights:
             return img
+        if PAPER:  # soft glow that fades in and out over the paper (never darker than the paper)
+            ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
+            d = ImageDraw.Draw(ov)
+            for (x, y, r, c, ph, sp) in self.lights:
+                k = 0.5 + 0.5 * math.sin(ph + t * sp)
+                rr = r * (0.85 + 0.3 * k)
+                d.ellipse([x - rr, y - rr, x + rr, y + rr], fill=tuple(c) + (int(60 + 180 * k),))
+            img = img.convert("RGBA")
+            img.alpha_composite(ov)
+            return img.convert("RGB")
         d = ImageDraw.Draw(img)
         for (x, y, r, c, ph, sp) in self.lights:
             k = 0.55 + 0.45 * math.sin(ph + t * sp)  # loops seamlessly
