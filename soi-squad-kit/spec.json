@@ -1,5 +1,6 @@
 {
-  "spec_version": "2.0.0",
+  "spec_version": "3.0.0",
+  "style": "paper",
   "kit_name": "soi-squad-kit",
   "units": {"width": 600, "height": 1000, "feet_y": 1000, "centre_x": 300},
   "outline": {"color": "#14141F", "width": 7},
@@ -44,6 +45,7 @@
     }
   },
   "changelog": [
+    {"version": "3.0.0", "date": "2026-12-28", "notes": "Paper-craft restyle (style: paper, soi_squad/paper.py): pastel paper cut-outs with soft layered shadows and paper grain, skin-tone round faces with blush; same canon props, faces and accessories. The outline style stays available with style: outline."},
     {"version": "2.0.0", "date": "2026-12-17", "notes": "English names; Poppy and Boss Benny rigged; full-detail Sonny (sweat drop, brow hairs, under-eye lines, grill + moo-ping tray) and Kit (mic, keychain, plus pin); voices stored here."}
   ]
 }
