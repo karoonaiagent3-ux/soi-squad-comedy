@@ -1,0 +1,395 @@
+{
+  "date": "2026-12-28",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-28T11:37:48+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-28-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-28",
+      "slot": 1,
+      "id": "2026-12-28-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "night_soi",
+      "gag": "accessory_fly",
+      "hook": "Okay, hear me out.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "I found a lonely winter sock in the dryer.",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Typical.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It had cold feet.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Needed a pair-therapist.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "I found a lonely winter sock in the dryer.",
+        "punch": "It had cold feet.",
+        "double_tap": "WAIT! Needed a pair-therapist.",
+        "topic": "socks",
+        "source": "gemini",
+        "score": 8.5
+      },
+      "youtube": {
+        "title": "Wait for the punchline: I found a lonely winter sock in the dryer. #Shorts",
+        "description": "I found a lonely winter sock in the dryer. Uncle Sonny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "I found a lonely winter sock in the dryer. 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"I found a lonely winter sock in the dryer.\"",
+      "seed": 2492826055,
+      "music_style": "oompah_march"
+    },
+    {
+      "date": "2026-12-28",
+      "slot": 2,
+      "id": "2026-12-28-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "ploy"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Poppy"
+      },
+      "scene": "rooftop",
+      "gag": "collapse",
+      "hook": "I've got a good one.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "My yellow pencil decided to retire early.",
+          "face": "talk"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "reaction",
+          "text": "Dull.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It just lost its point.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! No more drawing a paycheck.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "My yellow pencil decided to retire early.",
+        "punch": "It just lost its point.",
+        "double_tap": "WAIT! No more drawing a paycheck.",
+        "topic": "pencils",
+        "source": "gemini",
+        "score": 8.3
+      },
+      "youtube": {
+        "title": "Wait for the punchline: My yellow pencil decided to retire early. #Shorts",
+        "description": "My yellow pencil decided to retire early. Uncle Sonny has the answer. Poppy has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "My yellow pencil decided to retire early. 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"My yellow pencil decided to retire early.\"",
+      "seed": 2492826056,
+      "music_style": "pizzicato_sneak"
+    },
+    {
+      "date": "2026-12-28",
+      "slot": 3,
+      "id": "2026-12-28-c3",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "neon_arcade",
+      "gag": "spit_take",
+      "hook": "Fresh joke, still hot!",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "She loves it when I bring flowers to bed.",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Green thumbs unite.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "Potted petunias need sunlight.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! They live on the sill.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "She loves it when I bring flowers to bed.",
+        "punch": "Potted petunias need sunlight.",
+        "double_tap": "WAIT! They live on the sill.",
+        "topic": "romance",
+        "source": "gemini",
+        "score": 7.76
+      },
+      "youtube": {
+        "title": "This joke should be illegal: She loves it when I bring flowers to bed. #Shorts",
+        "description": "She loves it when I bring flowers to bed. Uncle Sonny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "She loves it when I bring flowers to bed. 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"She loves it when I bring flowers to bed.\"",
+      "seed": 2492826057,
+      "music_style": "lounge_swing"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "11.72 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 3.92 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-16.0 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.8 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.08 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 11.725,
+      "lufs": -16.0,
+      "peak": -3.8
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "11.99 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 4.18 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.6 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 0.92 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['ploy', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 11.988,
+      "lufs": -15.8,
+      "peak": -3.6
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "11.83 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 4.12 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.2 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.76 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v2.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 11.833008,
+      "lufs": -15.9,
+      "peak": -3.2
+    }
+  },
+  "code": "8989",
+  "artifact": "clips-2026-12-28-v0",
+  "run_id": "52224423349"
+}
