@@ -1,0 +1,377 @@
+{
+  "date": "2026-12-29",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-29T12:31:19+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-29-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-29",
+      "slot": 1,
+      "id": "2026-12-29-c1",
+      "characters": {
+        "teller": "ploy",
+        "reactor": "boss_nui"
+      },
+      "names": {
+        "teller": "Poppy",
+        "reactor": "Boss Benny"
+      },
+      "scene": "sunset_street",
+      "gag": "accessory_fly",
+      "hook": "I've got a good one.",
+      "lines": [
+        {
+          "speaker": "ploy",
+          "kind": "setup",
+          "text": "What's a tornado's favorite game?",
+          "face": "talk"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "reaction",
+          "text": "...",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "punch",
+          "text": "Twister.",
+          "face": "smug"
+        }
+      ],
+      "joke": {
+        "setup": "What's a tornado's favorite game?",
+        "punch": "Twister.",
+        "double_tap": null,
+        "topic": "weather",
+        "source": "bank",
+        "score": 8.19
+      },
+      "youtube": {
+        "title": "Worst joke of the day?: What's a tornado's favorite game? #Shorts",
+        "description": "What's a tornado's favorite game? Poppy has the answer. Boss Benny has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "What's a tornado's favorite game? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Poppy said it? 😏 Reply with your own punchline for: \"What's a tornado's favorite game?\"",
+      "seed": 3864060783,
+      "music_style": "pizzicato_sneak"
+    },
+    {
+      "date": "2026-12-29",
+      "slot": 2,
+      "id": "2026-12-29-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "night_soi",
+      "gag": "collapse",
+      "hook": "Psst... listen.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "What's the best tool for math?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "...",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "Multi-pliers.",
+          "face": "smug"
+        }
+      ],
+      "joke": {
+        "setup": "What's the best tool for math?",
+        "punch": "Multi-pliers.",
+        "double_tap": null,
+        "topic": "everyday",
+        "source": "bank",
+        "score": 8.07
+      },
+      "youtube": {
+        "title": "This joke should be illegal: What's the best tool for math? #Shorts",
+        "description": "What's the best tool for math? Uncle Sonny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "What's the best tool for math? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"What's the best tool for math?\"",
+      "seed": 3864060784,
+      "music_style": "lounge_swing"
+    },
+    {
+      "date": "2026-12-29",
+      "slot": 3,
+      "id": "2026-12-29-c3",
+      "characters": {
+        "teller": "boss_nui",
+        "reactor": "somchai"
+      },
+      "names": {
+        "teller": "Boss Benny",
+        "reactor": "Uncle Sonny"
+      },
+      "scene": "rooftop",
+      "gag": "spit_take",
+      "hook": "Psst... listen.",
+      "lines": [
+        {
+          "speaker": "boss_nui",
+          "kind": "setup",
+          "text": "Why don't oysters donate to charity?",
+          "face": "talk"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "reaction",
+          "text": "...",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "punch",
+          "text": "Still shellfish.",
+          "face": "smug"
+        }
+      ],
+      "joke": {
+        "setup": "Why don't oysters donate to charity?",
+        "punch": "Still shellfish.",
+        "double_tap": null,
+        "topic": "animals",
+        "source": "bank",
+        "score": 7.92
+      },
+      "youtube": {
+        "title": "Uncle Sonny was NOT ready: Why don't oysters donate to charity? #Shorts",
+        "description": "Why don't oysters donate to charity? Boss Benny has the answer. Uncle Sonny has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why don't oysters donate to charity? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Boss Benny said it? 😏 Reply with your own punchline for: \"Why don't oysters donate to charity?\"",
+      "seed": 3864060785,
+      "music_style": "lounge_swing"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "10.73 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 3.80 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.4 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.33 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['boss_nui', 'ploy']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 10.728,
+      "lufs": -15.9,
+      "peak": -3.4
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "10.63 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 3.59 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.8 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.23 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 10.633008,
+      "lufs": -15.8,
+      "peak": -3.8
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "10.57 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 3.99 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-4.0 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.19 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['boss_nui', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 10.566667,
+      "lufs": -15.8,
+      "peak": -4.0
+    }
+  },
+  "code": "6431",
+  "artifact": "clips-2026-12-29-v0",
+  "run_id": "52455730218"
+}
