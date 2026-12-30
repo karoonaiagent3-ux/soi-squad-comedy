@@ -1,18 +1,13 @@
 {
   "date": "2026-12-30",
-  "status": "emailed",
+  "status": "rendered",
   "redo_count": 0,
   "events": [
     {
-      "t": "2026-12-30T11:40:48+07:00",
+      "t": "2026-12-30T12:34:12+07:00",
       "what": "rendered",
       "version": 0,
       "artifact": "clips-2026-12-30-v0"
-    },
-    {
-      "t": "2026-12-30T11:40:57+07:00",
-      "what": "approval email sent",
-      "version": 0
     }
   ],
   "scripts": [
@@ -35,39 +30,39 @@
         {
           "speaker": "somchai",
           "kind": "setup",
-          "text": "Why are libraries the tallest buildings?",
+          "text": "Why do mirrors make terrible liars?",
           "face": "talk"
         },
         {
           "speaker": "kit",
           "kind": "reaction",
-          "text": "Classic page-turner.",
+          "text": "Oof.",
           "face": "deadpan"
         },
         {
           "speaker": "somchai",
           "kind": "punch",
-          "text": "They have so many stories.",
+          "text": "They always reflect.",
           "face": "smug"
         },
         {
           "speaker": "somchai",
           "kind": "double_tap",
-          "text": "WAIT! Always stacked with levels.",
+          "text": "WAIT! True stories.",
           "face": "shout"
         }
       ],
       "joke": {
-        "setup": "Why are libraries the tallest buildings?",
-        "punch": "They have so many stories.",
-        "double_tap": "WAIT! Always stacked with levels.",
-        "topic": "libraries",
+        "setup": "Why do mirrors make terrible liars?",
+        "punch": "They always reflect.",
+        "double_tap": "WAIT! True stories.",
+        "topic": "mirrors",
         "source": "gemini",
-        "score": 8.8
+        "score": 8.5
       },
       "youtube": {
-        "title": "Wait for the punchline: Why are libraries the tallest buildings? #Shorts",
-        "description": "Why are libraries the tallest buildings? Uncle Sonny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "title": "Wait for the punchline: Why do mirrors make terrible liars? #Shorts",
+        "description": "Why do mirrors make terrible liars? Uncle Sonny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
         "tags": [
           "dad jokes",
           "puns",
@@ -77,9 +72,9 @@
         ]
       },
       "facebook": {
-        "caption": "Why are libraries the tallest buildings? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+        "caption": "Why do mirrors make terrible liars? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
       },
-      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"Why are libraries the tallest buildings?\"",
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"Why do mirrors make terrible liars?\"",
       "seed": 4227642422,
       "music_style": "pizzicato_sneak"
     },
@@ -102,39 +97,39 @@
         {
           "speaker": "somchai",
           "kind": "setup",
-          "text": "Why did the piano get locked outside?",
+          "text": "Why did the wallet go on a diet?",
           "face": "talk"
         },
         {
           "speaker": "boss_nui",
           "kind": "reaction",
-          "text": "Grand scale disaster.",
+          "text": "Groan.",
           "face": "deadpan"
         },
         {
           "speaker": "somchai",
           "kind": "punch",
-          "text": "It lost its keys.",
+          "text": "Too much dough.",
           "face": "smug"
         },
         {
           "speaker": "somchai",
           "kind": "double_tap",
-          "text": "WAIT! Totally out of tune.",
+          "text": "WAIT! Flat broke.",
           "face": "shout"
         }
       ],
       "joke": {
-        "setup": "Why did the piano get locked outside?",
-        "punch": "It lost its keys.",
-        "double_tap": "WAIT! Totally out of tune.",
-        "topic": "music",
+        "setup": "Why did the wallet go on a diet?",
+        "punch": "Too much dough.",
+        "double_tap": "WAIT! Flat broke.",
+        "topic": "wallets",
         "source": "gemini",
-        "score": 8.5
+        "score": 8.3
       },
       "youtube": {
-        "title": "Boss Benny was NOT ready: Why did the piano get locked outside? #Shorts",
-        "description": "Why did the piano get locked outside? Uncle Sonny has the answer. Boss Benny has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "title": "Boss Benny was NOT ready: Why did the wallet go on a diet? #Shorts",
+        "description": "Why did the wallet go on a diet? Uncle Sonny has the answer. Boss Benny has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
         "tags": [
           "dad jokes",
           "puns",
@@ -144,9 +139,9 @@
         ]
       },
       "facebook": {
-        "caption": "Why did the piano get locked outside? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+        "caption": "Why did the wallet go on a diet? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
       },
-      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"Why did the piano get locked outside?\"",
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"Why did the wallet go on a diet?\"",
       "seed": 4227642423,
       "music_style": "lounge_swing"
     },
@@ -169,39 +164,39 @@
         {
           "speaker": "somchai",
           "kind": "setup",
-          "text": "Why do running shoes always look so sad?",
+          "text": "Why did the mechanical pencil get nervous?",
           "face": "talk"
         },
         {
           "speaker": "kit",
           "kind": "reaction",
-          "text": "Oof, tough crowd.",
+          "text": "Oh boy.",
           "face": "deadpan"
         },
         {
           "speaker": "somchai",
           "kind": "punch",
-          "text": "They feel so tied down.",
+          "text": "It felt too pressured.",
           "face": "smug"
         },
         {
           "speaker": "somchai",
           "kind": "double_tap",
-          "text": "WAIT! Always laces of trouble.",
+          "text": "WAIT! Lead issues.",
           "face": "shout"
         }
       ],
       "joke": {
-        "setup": "Why do running shoes always look so sad?",
-        "punch": "They feel so tied down.",
-        "double_tap": "WAIT! Always laces of trouble.",
-        "topic": "shoes",
+        "setup": "Why did the mechanical pencil get nervous?",
+        "punch": "It felt too pressured.",
+        "double_tap": "WAIT! Lead issues.",
+        "topic": "pencils",
         "source": "gemini",
-        "score": 8.3
+        "score": 8.2
       },
       "youtube": {
-        "title": "The groan is real: Why do running shoes always look so sad? #Shorts",
-        "description": "Why do running shoes always look so sad? Uncle Sonny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "title": "The groan is real: Why did the mechanical pencil get nervous? #Shorts",
+        "description": "Why did the mechanical pencil get nervous? Uncle Sonny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
         "tags": [
           "dad jokes",
           "puns",
@@ -211,9 +206,9 @@
         ]
       },
       "facebook": {
-        "caption": "Why do running shoes always look so sad? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+        "caption": "Why did the mechanical pencil get nervous? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
       },
-      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"Why do running shoes always look so sad?\"",
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"Why did the mechanical pencil get nervous?\"",
       "seed": 4227642424,
       "music_style": "oompah_march"
     }
@@ -225,12 +220,12 @@
         {
           "gate": "duration 9-13 s",
           "ok": true,
-          "detail": "11.92 s"
+          "detail": "10.87 s"
         },
         {
           "gate": "punch lands by 5.0 s",
           "ok": true,
-          "detail": "punch at 4.05 s"
+          "detail": "punch at 3.73 s"
         },
         {
           "gate": "resolution 1080x1920",
@@ -245,12 +240,12 @@
         {
           "gate": "speech ~ -16 LUFS",
           "ok": true,
-          "detail": "-15.9 LUFS"
+          "detail": "-15.8 LUFS"
         },
         {
           "gate": "peaks <= -1 dBFS",
           "ok": true,
-          "detail": "-3.9 dBTP"
+          "detail": "-2.8 dBTP"
         },
         {
           "gate": "text inside safe zones",
@@ -260,7 +255,7 @@
         {
           "gate": "each line held >= 0.8 s",
           "ok": true,
-          "detail": "min hold 1.69 s"
+          "detail": "min hold 1.10 s"
         },
         {
           "gate": "characters rendered from kit",
@@ -273,9 +268,9 @@
           "detail": "setup bubble at t=0"
         }
       ],
-      "duration": 11.917,
-      "lufs": -15.9,
-      "peak": -3.9
+      "duration": 10.866667,
+      "lufs": -15.8,
+      "peak": -2.8
     },
     "2": {
       "ok": true,
@@ -283,70 +278,12 @@
         {
           "gate": "duration 9-13 s",
           "ok": true,
-          "detail": "11.56 s"
+          "detail": "10.37 s"
         },
         {
           "gate": "punch lands by 5.0 s",
           "ok": true,
-          "detail": "punch at 4.08 s"
-        },
-        {
-          "gate": "resolution 1080x1920",
-          "ok": true,
-          "detail": "1080x1920"
-        },
-        {
-          "gate": "30 fps H.264 + AAC",
-          "ok": true,
-          "detail": "30.00 fps h264/aac"
-        },
-        {
-          "gate": "speech ~ -16 LUFS",
-          "ok": true,
-          "detail": "-15.9 LUFS"
-        },
-        {
-          "gate": "peaks <= -1 dBFS",
-          "ok": true,
-          "detail": "-3.3 dBTP"
-        },
-        {
-          "gate": "text inside safe zones",
-          "ok": true,
-          "detail": "19 boxes, 0 outside"
-        },
-        {
-          "gate": "each line held >= 0.8 s",
-          "ok": true,
-          "detail": "min hold 1.64 s"
-        },
-        {
-          "gate": "characters rendered from kit",
-          "ok": true,
-          "detail": "kit v3.0.0, ['boss_nui', 'somchai']"
-        },
-        {
-          "gate": "first frame = face + bubble",
-          "ok": true,
-          "detail": "setup bubble at t=0"
-        }
-      ],
-      "duration": 11.557,
-      "lufs": -15.9,
-      "peak": -3.3
-    },
-    "3": {
-      "ok": true,
-      "checks": [
-        {
-          "gate": "duration 9-13 s",
-          "ok": true,
-          "detail": "11.93 s"
-        },
-        {
-          "gate": "punch lands by 5.0 s",
-          "ok": true,
-          "detail": "punch at 4.11 s"
+          "detail": "punch at 3.07 s"
         },
         {
           "gate": "resolution 1080x1920",
@@ -371,12 +308,70 @@
         {
           "gate": "text inside safe zones",
           "ok": true,
-          "detail": "19 boxes, 0 outside"
+          "detail": "20 boxes, 0 outside"
         },
         {
           "gate": "each line held >= 0.8 s",
           "ok": true,
-          "detail": "min hold 1.57 s"
+          "detail": "min hold 1.00 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['boss_nui', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 10.366016,
+      "lufs": -15.8,
+      "peak": -3.4
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "11.50 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 4.20 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.5 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "20 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.27 s"
         },
         {
           "gate": "characters rendered from kit",
@@ -389,15 +384,12 @@
           "detail": "setup bubble at t=0"
         }
       ],
-      "duration": 11.933008,
+      "duration": 11.497,
       "lufs": -15.8,
-      "peak": -3.4
+      "peak": -3.5
     }
   },
-  "code": "9004",
+  "code": "5362",
   "artifact": "clips-2026-12-30-v0",
-  "run_id": "52677995201",
-  "email_message_id": "<179860565304.4186.12825823173726854546@soisquad.local>",
-  "email_sent_at": "2026-12-30T11:40:53+07:00",
-  "processed_replies": []
+  "run_id": "52680567293"
 }
