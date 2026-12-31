@@ -1,0 +1,395 @@
+{
+  "date": "2026-12-31",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2026-12-31T11:21:52+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2026-12-31-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2026-12-31",
+      "slot": 1,
+      "id": "2026-12-31-c1",
+      "characters": {
+        "teller": "ploy",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Poppy",
+        "reactor": "Kit"
+      },
+      "scene": "rooftop",
+      "gag": "spit_take",
+      "hook": "Psst... listen.",
+      "lines": [
+        {
+          "speaker": "ploy",
+          "kind": "setup",
+          "text": "Why do fish steer clear of the internet?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Put the rod down.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "punch",
+          "text": "Too many nets.",
+          "face": "smug"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "double_tap",
+          "text": "WAIT! They keep getting hooked.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why do fish steer clear of the internet?",
+        "punch": "Too many nets.",
+        "double_tap": "WAIT! They keep getting hooked.",
+        "topic": "Fish",
+        "source": "gemini",
+        "score": 9.2
+      },
+      "youtube": {
+        "title": "Kit was NOT ready: Why do fish steer clear of the internet? #Shorts",
+        "description": "Why do fish steer clear of the internet? Poppy has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why do fish steer clear of the internet? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Poppy said it? 😏 Reply with your own punchline for: \"Why do fish steer clear of the internet?\"",
+      "seed": 3676455037,
+      "music_style": "oompah_march"
+    },
+    {
+      "date": "2026-12-31",
+      "slot": 2,
+      "id": "2026-12-31-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "neon_arcade",
+      "gag": "collapse",
+      "hook": "This one's a classic.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why was the little frying pan getting nervous?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Turn it down.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "Things were heating up.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Couldn't handle it.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why was the little frying pan getting nervous?",
+        "punch": "Things were heating up.",
+        "double_tap": "WAIT! Couldn't handle it.",
+        "topic": "Kitchenware",
+        "source": "gemini",
+        "score": 9.2
+      },
+      "youtube": {
+        "title": "The groan is real: Why was the little frying pan getting nervous? #Shorts",
+        "description": "Why was the little frying pan getting nervous? Uncle Sonny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why was the little frying pan getting nervous? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"Why was the little frying pan getting nervous?\"",
+      "seed": 3676455038,
+      "music_style": "pizzicato_sneak"
+    },
+    {
+      "date": "2026-12-31",
+      "slot": 3,
+      "id": "2026-12-31-c3",
+      "characters": {
+        "teller": "ploy",
+        "reactor": "boss_nui"
+      },
+      "names": {
+        "teller": "Poppy",
+        "reactor": "Boss Benny"
+      },
+      "scene": "sunset_street",
+      "gag": "accessory_fly",
+      "hook": "Ready for this?",
+      "lines": [
+        {
+          "speaker": "ploy",
+          "kind": "setup",
+          "text": "What did the oak say after a long winter?",
+          "face": "talk"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "reaction",
+          "text": "Leaf me alone.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "punch",
+          "text": "What a re-leaf!",
+          "face": "smug"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "double_tap",
+          "text": "WAIT! Branching out again.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "What did the oak say after a long winter?",
+        "punch": "What a re-leaf!",
+        "double_tap": "WAIT! Branching out again.",
+        "topic": "Trees",
+        "source": "gemini",
+        "score": 9.0
+      },
+      "youtube": {
+        "title": "Worst joke of the day?: What did the oak say after a long winter? #Shorts",
+        "description": "What did the oak say after a long winter? Poppy has the answer. Boss Benny has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "What did the oak say after a long winter? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Poppy said it? 😏 Reply with your own punchline for: \"What did the oak say after a long winter?\"",
+      "seed": 3676455039,
+      "music_style": "lounge_swing"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "10.42 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 3.80 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.4 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.52 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['kit', 'ploy']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 10.423,
+      "lufs": -15.8,
+      "peak": -3.4
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "11.42 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 4.39 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-2.7 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.39 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 11.42,
+      "lufs": -15.8,
+      "peak": -2.7
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "10.10 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 3.33 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.7 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.5 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.20 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['boss_nui', 'ploy']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 10.1,
+      "lufs": -15.7,
+      "peak": -3.5
+    }
+  },
+  "code": "8683",
+  "artifact": "clips-2026-12-31-v0",
+  "run_id": "52900312784"
+}
