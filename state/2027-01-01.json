@@ -1,0 +1,395 @@
+{
+  "date": "2027-01-01",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2027-01-01T11:24:02+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2027-01-01-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2027-01-01",
+      "slot": 1,
+      "id": "2027-01-01-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "night_soi",
+      "gag": "spit_take",
+      "hook": "This one's a classic.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the tree branch leave the party early?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Please stop.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It had to leaf.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Needed to branch out anyway.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the tree branch leave the party early?",
+        "punch": "It had to leaf.",
+        "double_tap": "WAIT! Needed to branch out anyway.",
+        "topic": "Trees",
+        "source": "gemini",
+        "score": 9.2
+      },
+      "youtube": {
+        "title": "Wait for the punchline: Why did the tree branch leave the party early? #Shorts",
+        "description": "Why did the tree branch leave the party early? Uncle Sonny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the tree branch leave the party early? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"Why did the tree branch leave the party early?\"",
+      "seed": 1455128572,
+      "music_style": "pizzicato_sneak"
+    },
+    {
+      "date": "2027-01-01",
+      "slot": 2,
+      "id": "2027-01-01-c2",
+      "characters": {
+        "teller": "boss_nui",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Boss Benny",
+        "reactor": "Kit"
+      },
+      "scene": "rooftop",
+      "gag": "collapse",
+      "hook": "Okay, hear me out.",
+      "lines": [
+        {
+          "speaker": "boss_nui",
+          "kind": "setup",
+          "text": "Why was the ice cube always so calm?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "You are done.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "punch",
+          "text": "It was just chilling.",
+          "face": "smug"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "double_tap",
+          "text": "WAIT! Completely cool under pressure.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why was the ice cube always so calm?",
+        "punch": "It was just chilling.",
+        "double_tap": "WAIT! Completely cool under pressure.",
+        "topic": "Ice",
+        "source": "gemini",
+        "score": 9.2
+      },
+      "youtube": {
+        "title": "Worst joke of the day?: Why was the ice cube always so calm? #Shorts",
+        "description": "Why was the ice cube always so calm? Boss Benny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why was the ice cube always so calm? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Boss Benny said it? 😏 Reply with your own punchline for: \"Why was the ice cube always so calm?\"",
+      "seed": 1455128573,
+      "music_style": "lounge_swing"
+    },
+    {
+      "date": "2027-01-01",
+      "slot": 3,
+      "id": "2027-01-01-c3",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "neon_arcade",
+      "gag": "accessory_fly",
+      "hook": "Okay, hear me out.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the family car take a quick nap?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "I am leaving.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "It was completely tired.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Running on pure exhaust.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the family car take a quick nap?",
+        "punch": "It was completely tired.",
+        "double_tap": "WAIT! Running on pure exhaust.",
+        "topic": "Cars",
+        "source": "gemini",
+        "score": 9.2
+      },
+      "youtube": {
+        "title": "Worst joke of the day?: Why did the family car take a quick nap? #Shorts",
+        "description": "Why did the family car take a quick nap? Uncle Sonny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the family car take a quick nap? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"Why did the family car take a quick nap?\"",
+      "seed": 1455128574,
+      "music_style": "oompah_march"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "11.90 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 4.20 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.4 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.49 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 11.9,
+      "lufs": -15.9,
+      "peak": -3.4
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "11.40 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 3.76 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.4 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.36 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['boss_nui', 'kit']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 11.4,
+      "lufs": -15.8,
+      "peak": -3.4
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "11.87 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 3.83 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.5 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.37 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 11.866667,
+      "lufs": -15.8,
+      "peak": -3.5
+    }
+  },
+  "code": "5892",
+  "artifact": "clips-2027-01-01-v0",
+  "run_id": "53087769666"
+}
