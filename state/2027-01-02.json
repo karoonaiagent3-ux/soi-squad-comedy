@@ -1,6 +1,6 @@
 {
   "date": "2027-01-02",
-  "status": "rendered",
+  "status": "emailed",
   "redo_count": 0,
   "events": [
     {
@@ -8,6 +8,11 @@
       "what": "rendered",
       "version": 0,
       "artifact": "clips-2027-01-02-v0"
+    },
+    {
+      "t": "2027-01-02T11:15:27+07:00",
+      "what": "approval email sent",
+      "version": 0
     }
   ],
   "scripts": [
@@ -379,5 +384,8 @@
   },
   "code": "2546",
   "artifact": "clips-2027-01-02-v0",
-  "run_id": "53246510496"
+  "run_id": "53246510496",
+  "email_message_id": "<179886332320.4308.14376730704409487945@soisquad.local>",
+  "email_sent_at": "2027-01-02T11:15:23+07:00",
+  "processed_replies": []
 }
