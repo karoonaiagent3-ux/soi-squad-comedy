@@ -1,0 +1,383 @@
+{
+  "date": "2027-01-02",
+  "status": "rendered",
+  "redo_count": 0,
+  "events": [
+    {
+      "t": "2027-01-02T11:15:18+07:00",
+      "what": "rendered",
+      "version": 0,
+      "artifact": "clips-2027-01-02-v0"
+    }
+  ],
+  "scripts": [
+    {
+      "date": "2027-01-02",
+      "slot": 1,
+      "id": "2027-01-02-c1",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "ploy"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Poppy"
+      },
+      "scene": "sunset_street",
+      "gag": "accessory_fly",
+      "hook": "Brace yourself.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the bee get a haircut today?",
+          "face": "talk"
+        },
+        {
+          "speaker": "ploy",
+          "kind": "reaction",
+          "text": "Please leave.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "He wanted a buzz cut.",
+          "face": "smug"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "double_tap",
+          "text": "WAIT! Looking un-bee-lievable.",
+          "face": "shout"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the bee get a haircut today?",
+        "punch": "He wanted a buzz cut.",
+        "double_tap": "WAIT! Looking un-bee-lievable.",
+        "topic": "Insects",
+        "source": "gemini",
+        "score": 9.0
+      },
+      "youtube": {
+        "title": "Worst joke of the day?: Why did the bee get a haircut today? #Shorts",
+        "description": "Why did the bee get a haircut today? Uncle Sonny has the answer. Poppy has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the bee get a haircut today? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"Why did the bee get a haircut today?\"",
+      "seed": 255303564,
+      "music_style": "lounge_swing"
+    },
+    {
+      "date": "2027-01-02",
+      "slot": 2,
+      "id": "2027-01-02-c2",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "kit"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Kit"
+      },
+      "scene": "night_soi",
+      "gag": "collapse",
+      "hook": "Psst... listen.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "Why did the farmer put bells on his cows?",
+          "face": "talk"
+        },
+        {
+          "speaker": "kit",
+          "kind": "reaction",
+          "text": "Moo-ve along.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "Their horns did not work.",
+          "face": "smug"
+        }
+      ],
+      "joke": {
+        "setup": "Why did the farmer put bells on his cows?",
+        "punch": "Their horns did not work.",
+        "double_tap": null,
+        "topic": "Farm animals",
+        "source": "gemini",
+        "score": 8.8
+      },
+      "youtube": {
+        "title": "Try not to groan: Why did the farmer put bells on his cows? #Shorts",
+        "description": "Why did the farmer put bells on his cows? Uncle Sonny has the answer. Kit has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "Why did the farmer put bells on his cows? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"Why did the farmer put bells on his cows?\"",
+      "seed": 255303565,
+      "music_style": "oompah_march"
+    },
+    {
+      "date": "2027-01-02",
+      "slot": 3,
+      "id": "2027-01-02-c3",
+      "characters": {
+        "teller": "somchai",
+        "reactor": "boss_nui"
+      },
+      "names": {
+        "teller": "Uncle Sonny",
+        "reactor": "Boss Benny"
+      },
+      "scene": "rooftop",
+      "gag": "spit_take",
+      "hook": "I've got a good one.",
+      "lines": [
+        {
+          "speaker": "somchai",
+          "kind": "setup",
+          "text": "How did the pelican pay for dinner?",
+          "face": "talk"
+        },
+        {
+          "speaker": "boss_nui",
+          "kind": "reaction",
+          "text": "Classic.",
+          "face": "deadpan"
+        },
+        {
+          "speaker": "somchai",
+          "kind": "punch",
+          "text": "He put it on his bill.",
+          "face": "smug"
+        }
+      ],
+      "joke": {
+        "setup": "How did the pelican pay for dinner?",
+        "punch": "He put it on his bill.",
+        "double_tap": null,
+        "topic": "Birds",
+        "source": "gemini",
+        "score": 8.8
+      },
+      "youtube": {
+        "title": "You'll groan at this one: How did the pelican pay for dinner? #Shorts",
+        "description": "How did the pelican pay for dinner? Uncle Sonny has the answer. Boss Benny has regrets.\n\nSend this to a friend who loves a bad joke 😄\nA brand-new dad joke from the Soi Squad every day.\nOriginal animation and original music. Voices are synthetic (text-to-speech).\n\n#dadjokes #shorts #comedy #puns",
+        "tags": [
+          "dad jokes",
+          "puns",
+          "comedy",
+          "cartoon",
+          "soi squad"
+        ]
+      },
+      "facebook": {
+        "caption": "How did the pelican pay for dinner? 😏 Wait for it...\nSend this to a friend who loves a bad joke!\n\n#dadjokes #shorts #comedy #puns"
+      },
+      "comment": "Be honest, did you guess it before Uncle Sonny said it? 😏 Reply with your own punchline for: \"How did the pelican pay for dinner?\"",
+      "seed": 255303566,
+      "music_style": "pizzicato_sneak"
+    }
+  ],
+  "gates": {
+    "1": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "10.96 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 3.16 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.8 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.9 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "19 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 0.98 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['ploy', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 10.962,
+      "lufs": -15.8,
+      "peak": -3.9
+    },
+    "2": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "10.39 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 4.47 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-16.0 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.7 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.65 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['kit', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 10.391,
+      "lufs": -16.0,
+      "peak": -3.7
+    },
+    "3": {
+      "ok": true,
+      "checks": [
+        {
+          "gate": "duration 9-13 s",
+          "ok": true,
+          "detail": "10.73 s"
+        },
+        {
+          "gate": "punch lands by 5.0 s",
+          "ok": true,
+          "detail": "punch at 3.98 s"
+        },
+        {
+          "gate": "resolution 1080x1920",
+          "ok": true,
+          "detail": "1080x1920"
+        },
+        {
+          "gate": "30 fps H.264 + AAC",
+          "ok": true,
+          "detail": "30.00 fps h264/aac"
+        },
+        {
+          "gate": "speech ~ -16 LUFS",
+          "ok": true,
+          "detail": "-15.9 LUFS"
+        },
+        {
+          "gate": "peaks <= -1 dBFS",
+          "ok": true,
+          "detail": "-3.6 dBTP"
+        },
+        {
+          "gate": "text inside safe zones",
+          "ok": true,
+          "detail": "18 boxes, 0 outside"
+        },
+        {
+          "gate": "each line held >= 0.8 s",
+          "ok": true,
+          "detail": "min hold 1.37 s"
+        },
+        {
+          "gate": "characters rendered from kit",
+          "ok": true,
+          "detail": "kit v3.0.0, ['boss_nui', 'somchai']"
+        },
+        {
+          "gate": "first frame = face + bubble",
+          "ok": true,
+          "detail": "setup bubble at t=0"
+        }
+      ],
+      "duration": 10.733333,
+      "lufs": -15.9,
+      "peak": -3.6
+    }
+  },
+  "code": "2546",
+  "artifact": "clips-2027-01-02-v0",
+  "run_id": "53246510496"
+}
